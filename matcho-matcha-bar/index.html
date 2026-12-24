@@ -327,6 +327,20 @@ a { color: inherit; text-decoration: none; }
   transition: background 0.2s;
 }
 .f-submit:hover { background: var(--accent); }
+.book-contact { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.contact-btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 22px; border-radius: 4px;
+  font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.contact-btn:hover { transform: translateY(-2px); }
+.contact-primary { background: var(--accent-dark); color: #fff; }
+.contact-primary:hover { background: var(--accent); }
+.contact-secondary { background: #fff; color: #181615; border: 1px solid rgba(24,22,20,0.22); }
+.contact-note {
+  text-align: center; font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #5b554f; margin-top: 4px;
+}
 .f-msg {
   grid-column: 1 / -1; display: none; padding: 12px 14px; border-radius: 4px;
   background: #edf7f0; color: #1a5430; font-size: 13px; border: 1px solid #b8dfc4;
@@ -440,7 +454,7 @@ a { color: inherit; text-decoration: none; }
       <a href="#book" data-i18n="nav_4">Visit</a>
     </nav>
     <div class="nav-right">
-      <div class='lang-pill' role='group' aria-label='Language'><button type="button" class="lang-btn active" data-lang="en">EN</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
+      <div class='lang-pill' role='group' aria-label='Language'><button type="button" class="lang-btn active" data-lang="en">EN</button><button type="button" class="lang-btn" data-lang="bm">BM</button></div>
       <a href="#book" class="nav-cta" data-i18n="nav_cta">Plan a Visit</a>
     </div>
   </div>
@@ -650,33 +664,17 @@ a { color: inherit; text-decoration: none; }
       <div>
         <div class="eyebrow" style="color:rgba(255,255,255,0.85)" data-i18n="book_eyebrow">PLAN YOUR VISIT</div>
         <h2 class="book-title" data-i18n="book_title">Come for a whisked matcha.</h2>
-        <p class="book-sub" data-i18n="book_sub">Tell us your date and group size. Closed on Thursdays.</p>
+        <p class="book-sub" data-i18n="book_sub">DM @matchocafe on Instagram or call +60 4-306 9099. Closed on Thursdays.</p>
         <div class="book-meta">
           1-G-5 Medan Mutiara, Lebuh Nipah 1 &middot; Taman Lip Sin, Bayan Lepas, Penang<br>
           Fri–Wed 10:30 AM – 5:30 PM · Closed Thursdays &middot; @matchocafe
         </div>
       </div>
-      <form class="book-form" id="bookForm">
-        <label class="f-field">
-          <span data-i18n="lbl_name">Your Name</span>
-          <input type="text" id="b-name" placeholder="e.g. Aisyah" required>
-        </label>
-        <label class="f-field">
-          <span data-i18n="lbl_phone">WhatsApp Number</span>
-          <input type="tel" id="b-phone" placeholder="01X-XXX XXXX" required>
-        </label>
-        <label class="f-field full">
-          <span data-i18n="lbl_service">I'm interested in</span>
-          <select id="b-service"><option value="Matcha Lattes">Matcha Lattes</option><option value="Light &amp; Dark Roast Hojicha">Light &amp; Dark Roast Hojicha</option><option value="Matcha Coconut Cloud">Matcha Coconut Cloud</option><option value="Gula Melaka Tauhua Soy Milk Matcha Latte">Gula Melaka Tauhua Soy Milk Matcha Latte</option><option value="Chai Chocolate Oatmilk">Chai Chocolate Oatmilk</option><option value="Matcha Cheesecake &amp; Brownie">Matcha Cheesecake &amp; Brownie</option></select>
-        </label>
-        
-        <label class="f-field full">
-          <span data-i18n="lbl_date">Preferred Date</span>
-          <input type="date" id="b-date">
-        </label>
-        <button type="submit" class="f-submit" data-i18n="btn_submit">SEND VISIT REQUEST</button>
-        <div class="f-msg" id="b-msg"></div>
-      </form>
+      <div class="book-form book-contact">
+          <a class="contact-btn contact-primary" href="https://www.instagram.com/matchocafe/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span data-i18n="btn_ig">DM @MATCHOCAFE ON INSTAGRAM</span></a>
+          <a class="contact-btn contact-secondary" href="tel:+6043069099"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.1 1.4a11 11 0 0 0 6.2 6.2l1.4-2.1L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span data-i18n="btn_call">CALL +60 4-306 9099</span></a>
+          <div class="contact-note">Instagram @matchocafe &middot; Tel +60 4-306 9099</div>
+        </div>
     </div>
   </div>
 </section>
@@ -690,8 +688,7 @@ a { color: inherit; text-decoration: none; }
 </footer>
 
 <script>
-const I18N = {"en": {"nav_1": "Menu", "nav_2": "Gallery", "nav_3": "Reviews", "nav_4": "Visit", "nav_cta": "Plan a Visit", "card1_kicker": "GOOGLE RATING", "card2_kicker": "FIND US & HOURS", "lbl_name": "Your Name", "ph_name": "e.g. Aisyah", "lbl_phone": "WhatsApp Number", "lbl_service": "I'm interested in", "lbl_date": "Preferred Date", "lbl_branch": "Preferred Branch", "rev_eyebrow": "GOOGLE REVIEWS", "rev_title": "What guests say <em>about their visit.<\/em>", "rev_note": "Verbatim reviews from Google.", "hero_loc": "LIP SIN · BAYAN LEPAS, PENANG", "hero_h1": "MATCHA, MADE<br><em>for Bayan Lepas.<\/em>", "hero_sub": "A matcha specialty bar at Lip Sin, opened so Bayan Lepas could enjoy good matcha without driving into town, with whisked matcha lattes, Japanese matcha powders and matcha cakes.", "cta_primary": "PLAN YOUR VISIT", "cta_secondary": "SEE THE MATCHA MENU", "card3_kicker": "OPENING HOURS", "card3_body": "Friday to Wednesday, 10:30 AM – 5:30 PM. Closed on Thursdays.", "card3_cta": "PLAN YOUR VISIT", "svc_eyebrow": "THE MATCHO MENU", "svc_title": "Whisked Matcha, Hojicha <em>&amp; Matcha Cakes.<\/em>", "svc_note": "Drinks and bakes from Matcho's own posts and Google reviews.", "services": [{"cat": "MATCHA", "title": "Matcha Lattes", "desc": "Smooth, fluffy matcha whisked to order by our matcha-ristas."}, {"cat": "HOJICHA", "title": "Light & Dark Roast Hojicha", "desc": "Light roast hojicha from Marukyu Koyamaen and Dark Roast Akane Hojicha from Niko Neko."}, {"cat": "SIGNATURE", "title": "Matcha Coconut Cloud", "desc": "Our most refreshing drink: a creamy matcha coconut cloud."}, {"cat": "COLLAB", "title": "Gula Melaka Tauhua Soy Milk Matcha Latte", "desc": "A collaboration with Tong Sui Po, with homemade gula melaka syrup."}, {"cat": "CHRISTMAS", "title": "Chai Chocolate Oatmilk", "desc": "Christmas special, available 21–25 December 2026."}, {"cat": "CAKES", "title": "Matcha Cheesecake & Brownie", "desc": "Light, fluffy matcha cheesecake and a melt-in-your-mouth brownie."}], "gal_eyebrow": "INSIDE MATCHO", "gal_title": "Matcha Greens, Orange Tones <em>&amp; Sweet Slices.<\/em>", "gal_note": "Real photos from Matcho's Google listing.", "book_eyebrow": "PLAN YOUR VISIT", "book_title": "Come for a whisked matcha.", "book_sub": "Tell us your date and group size. Closed on Thursdays.", "btn_submit": "SEND VISIT REQUEST"}, "zh": {"nav_1": "菜单", "nav_2": "相册", "nav_3": "评价", "nav_4": "到访", "nav_cta": "计划到访", "card1_kicker": "GOOGLE 评分", "card2_kicker": "地址与营业时间", "lbl_name": "您的姓名", "ph_name": "例如：小美", "lbl_phone": "WhatsApp 号码", "lbl_service": "我感兴趣的是", "lbl_date": "希望日期", "lbl_branch": "选择分店", "rev_eyebrow": "GOOGLE 评价", "rev_title": "客人对<em>这次体验的评价。<\/em>", "rev_note": "来自 Google 的原文评价。", "hero_loc": "LIP SIN · 峇六拜，槟城", "hero_h1": "为峇六拜而开的<br><em>抹茶专门店。<\/em>", "hero_sub": "位于 Lip Sin 的抹茶专门店，让峇六拜的抹茶爱好者不用特地进城也能喝到好抹茶，供应现打抹茶拿铁、日本抹茶粉和抹茶蛋糕。", "cta_primary": "计划到访", "cta_secondary": "看看抹茶菜单", "card3_kicker": "营业时间", "card3_body": "星期五至星期三，上午10:30至下午5:30。星期四休息。", "card3_cta": "计划到访", "svc_eyebrow": "MATCHO 菜单", "svc_title": "现打抹茶、焙茶 <em>与抹茶蛋糕。<\/em>", "svc_note": "饮品与甜点来自 Matcho 的帖子与 Google 评价。", "services": [{"cat": "抹茶", "title": "抹茶拿铁", "desc": "由抹茶师现点现打，顺滑绵密。"}, {"cat": "焙茶", "title": "浅焙与深焙焙茶", "desc": "来自丸久小山园的浅焙焙茶，以及 Niko Neko 的深焙 Akane 焙茶。"}, {"cat": "招牌", "title": "抹茶椰子云", "desc": "菜单上最清爽的一杯：绵密的抹茶椰子云。"}, {"cat": "联名", "title": "椰糖豆花豆浆抹茶拿铁", "desc": "与糖水铺联名，加入自制椰糖糖浆。"}, {"cat": "圣诞", "title": "柴香巧克力燕麦奶", "desc": "圣诞限定，2026年12月21日至25日供应。"}, {"cat": "蛋糕", "title": "抹茶芝士蛋糕与布朗尼", "desc": "轻盈绵密的抹茶芝士蛋糕和入口即化的布朗尼。"}], "gal_eyebrow": "走进 MATCHO", "gal_title": "抹茶绿、橙色调 <em>与甜蜜切片。<\/em>", "gal_note": "照片来自 Matcho 的 Google 页面。", "book_eyebrow": "计划到访", "book_title": "来喝一杯现打抹茶。", "book_sub": "告诉我们您的日期和人数。星期四休息。", "btn_submit": "发送到访请求", "gal_caps": ["玻璃盘上的抹茶芝士蛋糕", "一片抹茶芝士蛋糕", "抹茶蛋糕配冰抹茶", "冰抹茶与热抹茶拿铁", "铺上奶油的抹茶布朗尼", "我们的招牌橙色花盆", "位于 Lip Sin Medan Mutiara 的 Matcho"]}};
-const WA_NUM = "";
+const I18N = {"en": {"nav_1": "Menu", "nav_2": "Gallery", "nav_3": "Reviews", "nav_4": "Visit", "nav_cta": "Plan a Visit", "card1_kicker": "GOOGLE RATING", "card2_kicker": "FIND US & HOURS", "lbl_name": "Your Name", "ph_name": "e.g. Aisyah", "lbl_phone": "WhatsApp Number", "lbl_service": "I'm interested in", "lbl_date": "Preferred Date", "lbl_branch": "Preferred Branch", "rev_eyebrow": "GOOGLE REVIEWS", "rev_title": "What guests say <em>about their visit.</em>", "rev_note": "Verbatim reviews from Google.", "hero_loc": "LIP SIN \u00b7 BAYAN LEPAS, PENANG", "hero_h1": "MATCHA, MADE<br><em>for Bayan Lepas.</em>", "hero_sub": "A matcha specialty bar at Lip Sin, opened so Bayan Lepas could enjoy good matcha without driving into town, with whisked matcha lattes, Japanese matcha powders and matcha cakes.", "cta_primary": "PLAN YOUR VISIT", "cta_secondary": "SEE THE MATCHA MENU", "card3_kicker": "OPENING HOURS", "card3_body": "Friday to Wednesday, 10:30 AM \u2013 5:30 PM. Closed on Thursdays.", "card3_cta": "PLAN YOUR VISIT", "svc_eyebrow": "THE MATCHO MENU", "svc_title": "Whisked Matcha, Hojicha <em>&amp; Matcha Cakes.</em>", "svc_note": "Drinks and bakes from Matcho's own posts and Google reviews.", "services": [{"cat": "MATCHA", "title": "Matcha Lattes", "desc": "Smooth, fluffy matcha whisked to order by our matcha-ristas."}, {"cat": "HOJICHA", "title": "Light & Dark Roast Hojicha", "desc": "Light roast hojicha from Marukyu Koyamaen and Dark Roast Akane Hojicha from Niko Neko."}, {"cat": "SIGNATURE", "title": "Matcha Coconut Cloud", "desc": "Our most refreshing drink: a creamy matcha coconut cloud."}, {"cat": "COLLAB", "title": "Gula Melaka Tauhua Soy Milk Matcha Latte", "desc": "A collaboration with Tong Sui Po, with homemade gula melaka syrup."}, {"cat": "CHRISTMAS", "title": "Chai Chocolate Oatmilk", "desc": "Christmas special, available 21\u201325 December 2026."}, {"cat": "CAKES", "title": "Matcha Cheesecake & Brownie", "desc": "Light, fluffy matcha cheesecake and a melt-in-your-mouth brownie."}], "gal_eyebrow": "INSIDE MATCHO", "gal_title": "Matcha Greens, Orange Tones <em>&amp; Sweet Slices.</em>", "gal_note": "Real photos from Matcho's Google listing.", "book_eyebrow": "PLAN YOUR VISIT", "book_title": "Come for a whisked matcha.", "book_sub": "DM @matchocafe on Instagram or call +60 4-306 9099. Closed on Thursdays.", "btn_submit": "SEND VISIT REQUEST", "gal_caps": ["Matcha cheesecake on a glass plate", "A slice of matcha cheesecake", "Matcha cake with iced matcha", "Iced matcha with a hot matcha latte", "Matcha brownie topped with cream", "Our signature orange planter", "Matcho at Medan Mutiara, Lip Sin"], "btn_ig": "DM @MATCHOCAFE ON INSTAGRAM", "btn_call": "CALL +60 4-306 9099"}, "bm": {"nav_1": "Menu", "nav_2": "Galeri", "nav_3": "Ulasan", "nav_4": "Lawatan", "nav_cta": "Rancang Lawatan", "card1_kicker": "PENILAIAN GOOGLE", "card2_kicker": "LOKASI & WAKTU", "lbl_name": "Nama Anda", "ph_name": "cth. Aisyah", "lbl_phone": "Nombor WhatsApp", "lbl_service": "Saya berminat dengan", "lbl_date": "Tarikh Pilihan", "lbl_branch": "Cawangan Pilihan", "rev_eyebrow": "ULASAN GOOGLE", "rev_title": "Apa kata tetamu <em>tentang lawatan mereka.</em>", "rev_note": "Ulasan asal daripada Google.", "hero_loc": "LIP SIN \u00b7 BAYAN LEPAS, PULAU PINANG", "hero_h1": "MATCHA, DISEDIAKAN<br><em>untuk Bayan Lepas.</em>", "hero_sub": "Bar istimewa matcha di Lip Sin, dibuka supaya penduduk Bayan Lepas dapat menikmati matcha yang sedap tanpa perlu memandu ke bandar, dengan latte matcha yang dibancuh, serbuk matcha Jepun dan kek matcha.", "cta_primary": "RANCANG LAWATAN", "cta_secondary": "LIHAT MENU MATCHA", "card3_kicker": "WAKTU OPERASI", "card3_body": "Jumaat hingga Rabu, 10:30 AM \u2013 5:30 PM. Tutup pada hari Khamis.", "card3_cta": "RANCANG LAWATAN", "svc_eyebrow": "MENU MATCHO", "svc_title": "Matcha Dibancuh, Hojicha <em>&amp; Kek Matcha.</em>", "svc_note": "Minuman dan bakeri daripada hantaran Matcho sendiri dan ulasan Google.", "services": [{"cat": "MATCHA", "title": "Latte Matcha", "desc": "Matcha yang licin dan gebu, dibancuh apabila dipesan oleh matcha-rista kami."}, {"cat": "HOJICHA", "title": "Hojicha Panggang Ringan & Gelap", "desc": "Hojicha panggang ringan daripada Marukyu Koyamaen dan Akane Hojicha panggang gelap daripada Niko Neko."}, {"cat": "ISTIMEWA", "title": "Matcha Coconut Cloud", "desc": "Minuman kami yang paling menyegarkan: Matcha Coconut Cloud yang berkrim."}, {"cat": "KOLABORASI", "title": "Gula Melaka Tauhua Soy Milk Matcha Latte", "desc": "Kolaborasi bersama Tong Sui Po, dengan sirap gula melaka buatan sendiri."}, {"cat": "KRISMAS", "title": "Chai Chocolate Oatmilk", "desc": "Istimewa Krismas, tersedia 21\u201325 Disember 2026."}, {"cat": "KEK", "title": "Kek Keju & Brownie Matcha", "desc": "Kek keju matcha yang ringan dan gebu serta brownie yang cair di mulut."}], "gal_eyebrow": "DI DALAM MATCHO", "gal_title": "Hijau Matcha, Tona Oren <em>&amp; Hirisan Manis.</em>", "gal_note": "Foto sebenar daripada penyenaraian Google Matcho.", "gal_caps": ["Kek keju matcha di atas pinggan kaca", "Sepotong kek keju matcha", "Kek matcha bersama matcha ais", "Matcha ais bersama latte matcha panas", "Brownie matcha dihiasi krim", "Pasu oren istimewa kami", "Matcho di Medan Mutiara, Lip Sin"], "book_eyebrow": "RANCANG LAWATAN", "book_title": "Datang nikmati matcha yang dibancuh.", "book_sub": "Hantar DM kepada @matchocafe di Instagram atau hubungi +60 4-306 9099. Tutup pada hari Khamis.", "btn_ig": "DM @MATCHOCAFE DI INSTAGRAM", "btn_call": "HUBUNGI +60 4-306 9099", "btn_submit": "HANTAR PERMINTAAN LAWATAN"}};
 const BRAND = "MATCHO";
 
 function applyLang(lang) {
@@ -722,22 +719,6 @@ function applyLang(lang) {
 document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 window.addEventListener('scroll', () => {
   document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
-});
-
-document.getElementById('bookForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.getElementById('b-name').value.trim();
-  const svc = document.getElementById('b-service').value;
-  const dt = document.getElementById('b-date').value || 'Flexible date';
-  const brEl = document.getElementById('b-branch');
-  const br = brEl ? ' (' + brEl.value + ')' : '';
-  const msg = document.getElementById('b-msg');
-  msg.style.display = 'block';
-  msg.textContent = 'Request prepared for ' + name + ' — ' + svc + br + ' on ' + dt + '. ' + (WA_NUM ? 'Opening WhatsApp enquiry...' : 'Our team at ' + BRAND + ' will confirm shortly.');
-  if (WA_NUM) {
-    const text = encodeURIComponent('Hi ' + BRAND + ', I would like to enquire about ' + svc + br + ' on ' + dt + '. Name: ' + name);
-    window.open('https://wa.me/' + WA_NUM + '?text=' + text, '_blank', 'noopener');
-  }
 });
 </script>
 </body>
