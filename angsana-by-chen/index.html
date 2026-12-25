@@ -124,17 +124,23 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Angsana by Chen: heritage wood, framed editorial */
-.v-angsana-by-chen .hero-content { text-align: left; }
+/* Angsana by Chen: antique treehouse heritage. Timber browns, leaf green, framed photos, storybook headings. */
 .v-angsana-by-chen .hero-h1 { max-width: 900px; }
-.v-angsana-by-chen .story-media { border-radius: 4px; outline: 1px solid rgba(74,58,36,0.35); outline-offset: 10px; }
-.v-angsana-by-chen .gal-item { border-radius: 4px; }
-.v-angsana-by-chen .menu-card { border-radius: 4px; border-left: 4px solid var(--accent); }
-.v-angsana-by-chen .rev-card { border-radius: 4px; }
-.v-angsana-by-chen .book-card { border-radius: 6px; }
-.v-angsana-by-chen .btn { border-radius: 4px; }
-.v-angsana-by-chen .visit-box { border-radius: 6px; background: linear-gradient(135deg, #221C12 0%, #4A3A24 60%, #6B7A3A 100%); }
-.v-angsana-by-chen .brand-name { letter-spacing: 0.12em; }
+.v-angsana-by-chen .hero-kicker { color: #E9DDBE; }
+.v-angsana-by-chen .brand-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: 0.04em; font-size: 26px; }
+.v-angsana-by-chen .story-media { border-radius: 3px; border: 10px solid #FFFDF8; outline: 1px solid rgba(74,58,36,0.35); box-shadow: 0 26px 50px rgba(42,36,24,0.18); }
+.v-angsana-by-chen .gal-item { border-radius: 3px; border: 8px solid #FFFDF8; box-shadow: 0 14px 30px rgba(42,36,24,0.14); }
+.v-angsana-by-chen .gal-item:nth-child(odd) { transform: rotate(-1.2deg); }
+.v-angsana-by-chen .gal-item:nth-child(even) { transform: rotate(1.2deg); }
+.v-angsana-by-chen .menu-card { border-radius: 3px; border: 1px solid rgba(74,58,36,0.2); border-left: 4px solid #6B7A3A; background: #FFFDF8; }
+.v-angsana-by-chen .menu-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 24px; }
+.v-angsana-by-chen .rev-card { border-radius: 3px; background: #FFFDF8; }
+.v-angsana-by-chen .book-card { border-radius: 4px; }
+.v-angsana-by-chen .btn { border-radius: 3px; }
+.v-angsana-by-chen .kicker::before { content: "❦ "; }
+.v-angsana-by-chen .visit-box { border-radius: 4px; background: linear-gradient(135deg, #221C12 0%, #4A3A24 60%, #6B7A3A 100%); }
+.v-angsana-by-chen #story { background: linear-gradient(180deg, #F7F3EA 0%, #F1EBDD 100%); }
+@media (max-width: 960px) { .v-angsana-by-chen .gal-item:nth-child(odd), .v-angsana-by-chen .gal-item:nth-child(even) { transform: none; } }
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -179,7 +185,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="Under the Angsana" data-bm="Di Bawah Pokok Angsana" data-zh="安沙娜树下">Under the Angsana</div>
       <h2 class="sec-h2" data-en="Old wood, leafy shade, and a table for everyone, pets included." data-bm="Kayu lama, teduhan rimbun dan meja untuk semua, termasuk haiwan peliharaan." data-zh="老木、树荫，以及一张属于所有人的桌子，宠物也不例外。">Old wood, leafy shade, and a table for everyone, pets included.</h2>
       <p class="story-p" data-en="Named after the angsana tree, the café leans into timber, vintage furnishings and antique decorations. Guests describe a rustic charm, surrounded by trees, with cozy wooden tables and a peaceful, garden-like feel." data-bm="Dinamakan sempena pokok angsana, kafe ini menampilkan kayu, perabot vintaj dan hiasan antik. Tetamu menggambarkan daya tarikan desa, dikelilingi pokok, dengan meja kayu yang selesa dan suasana tenang seperti taman." data-zh="咖啡馆以安沙娜树命名，处处是木材、复古家具与古董摆设。顾客形容这里充满质朴魅力，绿树环绕，木桌舒适，氛围宁静如花园。">Named after the angsana tree, the café leans into timber, vintage furnishings and antique decorations. Guests describe a rustic charm, surrounded by trees, with cozy wooden tables and a peaceful, garden-like feel.</p>
       <p class="story-p" data-en="The kitchen brings together Malaysian and Nyonya-inspired dishes with café favourites, and new sandwiches and bagels made with Emi&#x27;s Crunch homemade bread, from Japanese Egg Sando to the Truffle Egg Bagel. Pair them with a KC&#x27;s Slow Bar pour-over or a matcha." data-bm="Dapur menggabungkan hidangan Malaysia dan inspirasi Nyonya dengan kegemaran kafe, serta sandwic dan bagel baharu yang dibuat dengan roti buatan sendiri Emi&#x27;s Crunch, daripada Japanese Egg Sando hingga Truffle Egg Bagel. Nikmati bersama pour-over KC&#x27;s Slow Bar atau matcha." data-zh="厨房将马来西亚与娘惹风味结合咖啡馆经典，并推出以 Emi&#x27;s Crunch 自制面包制作的新款三明治与贝果，从日式鸡蛋三明治到松露鸡蛋贝果。可搭配 KC&#x27;s Slow Bar 手冲咖啡或一杯抹茶。">The kitchen brings together Malaysian and Nyonya-inspired dishes with café favourites, and new sandwiches and bagels made with Emi&#x27;s Crunch homemade bread, from Japanese Egg Sando to the Truffle Egg Bagel. Pair them with a KC&#x27;s Slow Bar pour-over or a matcha.</p>
@@ -192,20 +198,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="From the Heritage Kitchen" data-bm="Dari Dapur Warisan" data-zh="古迹厨房精选">From the Heritage Kitchen</div>
+        <h2 class="sec-h2" data-en="Nyonya flavours, slow-bar coffee, fresh bakes." data-bm="Citarasa Nyonya, kopi slow bar, bakeri segar." data-zh="娘惹风味、慢吧咖啡与新鲜烘焙。">Nyonya flavours, slow-bar coffee, fresh bakes.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Nyonya-Inspired" data-bm="Inspirasi Nyonya" data-zh="娘惹风味">Nyonya-Inspired</span><h3 class="menu-name">Nasi Lemak</h3></div></div><p class="menu-desc" data-en="A Malaysian classic on a menu that blends Nyonya-inspired flavours with café fare." data-bm="Hidangan klasik Malaysia dalam menu yang menggabungkan citarasa inspirasi Nyonya dengan sajian kafe." data-zh="马来西亚经典美食，菜单融合娘惹风味与咖啡馆餐点。">A Malaysian classic on a menu that blends Nyonya-inspired flavours with café fare.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Breakfast" data-bm="Sarapan" data-zh="早餐">Breakfast</span><h3 class="menu-name">Nanyang Soft-Boiled Eggs &amp; Kaya Toast</h3></div></div><p class="menu-desc" data-en="Traditional soft-boiled eggs with soy sauce, with lightly crisp kaya toast." data-bm="Telur separuh masak tradisional bersama kicap, dengan roti bakar kaya yang rangup." data-zh="传统半熟蛋配酱油，搭配微脆的咖椰吐司。">Traditional soft-boiled eggs with soy sauce, with lightly crisp kaya toast.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="New" data-bm="Baharu" data-zh="新品">New</span><h3 class="menu-name">Japanese Egg Sando</h3></div></div><p class="menu-desc" data-en="A creamy egg sandwich on Emi&#x27;s Crunch homemade bread." data-bm="Sandwic telur berkrim dengan roti buatan sendiri Emi&#x27;s Crunch." data-zh="以 Emi&#x27;s Crunch 自制面包制作的绵密鸡蛋三明治。">A creamy egg sandwich on Emi&#x27;s Crunch homemade bread.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Truffle Egg Bagel</h3></div></div><p class="menu-desc" data-en="One of the new bagels, freshly prepared with homemade bread." data-bm="Salah satu bagel baharu, disediakan segar dengan roti buatan sendiri." data-zh="新款贝果之一，以自制面包新鲜制作。">One of the new bagels, freshly prepared with homemade bread.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Sambal Prawns Sandwich</h3></div></div><p class="menu-desc" data-en="A sambal prawn sandwich from the new sandwich lineup." data-bm="Sandwic udang sambal daripada barisan sandwic baharu." data-zh="新款三明治系列中的叁巴虾三明治。">A sambal prawn sandwich from the new sandwich lineup.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Coffee &amp; Matcha" data-bm="Kopi &amp; Matcha" data-zh="咖啡与抹茶">Coffee &amp; Matcha</span><h3 class="menu-name">KC&#x27;s Slow Bar Pour-Over &amp; Matcha</h3></div></div><p class="menu-desc" data-en="Signature pour-over, Americano or latte, plus a wide selection of matcha." data-bm="Pour-over istimewa, Americano atau latte, serta pelbagai pilihan matcha." data-zh="招牌手冲、美式或拿铁，另有多种抹茶选择。">Signature pour-over, Americano or latte, plus a wide selection of matcha.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>4.2</strong> / 5 · 596 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“A really beautiful and relaxing cafe with a rustic charm. The whole place has a very cool and peaceful vibe, surrounded by trees, antique decorations, and cozy wooden tables”</p><footer class="rev-src">Cedric Chang · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The soft-boiled eggs were cooked well and paired perfectly with the soy sauce, while the kaya toast was lightly crispy with a pleasant sweetness from the kaya spread.”</p><footer class="rev-src">Owen Cheung · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“Place is pretty with lots of unique wood decor.”</p><footer class="rev-src">Ms. Makan-a-lot · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="Notes from the garden tables." data-bm="Catatan dari meja taman." data-zh="花园餐桌旁的心声。">Notes from the garden tables.</h2></div><div class="rating-badge">★ <strong>4.2</strong> / 5 · 596 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“A really beautiful and relaxing cafe with a rustic charm. The whole place has a very cool and peaceful vibe, surrounded by trees, antique decorations, and cozy wooden tables”</p><footer class="rev-src">Cedric Chang · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The soft-boiled eggs were cooked well and paired perfectly with the soy sauce, while the kaya toast was lightly crispy with a pleasant sweetness from the kaya spread.”</p><footer class="rev-src">Owen Cheung · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“Place is pretty with lots of unique wood decor.”</p><footer class="rev-src">Ms. Makan-a-lot · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Reserve your corner of the treehouse." data-bm="Tempah sudut rumah pokok anda." data-zh="预订您的树屋一角。">Reserve your corner of the treehouse.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Angsana by Chen." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Angsana by Chen." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Angsana by Chen 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Angsana by Chen.</p>
     </div>
     <div class="book-card">
