@@ -124,15 +124,27 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Jaya KopiTiam: heritage kopitiam, warm red */
-.v-jaya-kopitiam .hero-kicker { color: #ffd9a8; }
-.v-jaya-kopitiam .brand-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: 0.01em; font-size: 24px; }
-.v-jaya-kopitiam .menu-card { border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(163,59,43,0.12); }
-.v-jaya-kopitiam .menu-price { color: #A33B2B; }
-.v-jaya-kopitiam .gal-item { border-radius: 10px; }
-.v-jaya-kopitiam .story-media { border-radius: 10px; }
-.v-jaya-kopitiam .visit-box { border-radius: 12px; background: linear-gradient(135deg, #241510 0%, #6E2419 60%, #A33B2B 100%); }
-.v-jaya-kopitiam .tint { background: linear-gradient(180deg, #F2E6D6 0%, #FBF7F0 100%); }
+/* Jaya KopiTiam: heritage kopitiam. Signboard red, warm cream, bold friendly headings, menu-board cards with prices. */
+.v-jaya-kopitiam .hero-kicker { color: #FFD27A; }
+.v-jaya-kopitiam .hero-h1 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+.v-jaya-kopitiam .brand-name { font-family: "Syne", sans-serif; font-weight: 700; text-transform: none; letter-spacing: 0.01em; font-size: 22px; }
+.v-jaya-kopitiam .nav { border-bottom: 4px solid #C8102E; }
+.v-jaya-kopitiam .sec-h2 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+.v-jaya-kopitiam .btn-primary { background: #C8102E; }
+.v-jaya-kopitiam .btn-primary:hover { background: #9B0C23; }
+.v-jaya-kopitiam .kicker { color: #C8102E; }
+.v-jaya-kopitiam .menu-card { border-radius: 8px; border: 1px solid rgba(200,16,46,0.18); background: #FFFDF8; position: relative; }
+.v-jaya-kopitiam .menu-card::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; background: #C8102E; border-radius: 0 4px 4px 0; }
+.v-jaya-kopitiam .menu-price { color: #C8102E; font-size: 17px; }
+.v-jaya-kopitiam .menu-grid { background: #FFF8EC; border: 2px solid #C8102E; border-radius: 12px; padding: 22px; }
+.v-jaya-kopitiam .gal-item { border-radius: 8px; }
+.v-jaya-kopitiam .story-media { border-radius: 8px; border: 6px solid #fff; }
+.v-jaya-kopitiam .rev-card { border-radius: 8px; }
+.v-jaya-kopitiam .book-card { border-radius: 10px; }
+.v-jaya-kopitiam .btn { border-radius: 6px; }
+.v-jaya-kopitiam .visit-box { border-radius: 10px; background: linear-gradient(135deg, #241510 0%, #7A1224 60%, #C8102E 100%); }
+.v-jaya-kopitiam .tint { background: linear-gradient(180deg, #F6EAD8 0%, #FBF7F0 100%); }
+@media (max-width: 960px) { .v-jaya-kopitiam .menu-grid { padding: 12px; } }
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -177,7 +189,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="Since 2013" data-bm="Sejak 2013" data-zh="始于 2013">Since 2013</div>
       <h2 class="sec-h2" data-en="Morning plates with a familiar kopitiam rhythm." data-bm="Hidangan pagi dengan rentak kopitiam yang biasa." data-zh="熟悉的咖啡店节奏，开启每个早晨。">Morning plates with a familiar kopitiam rhythm.</h2>
       <p class="story-p" data-en="Jaya KopiTiam has been serving traditional breakfast since 2013. The Kota Permai shop keeps the classics close: nasi lemak with fried or rendang chicken, kaya toast, fried rice and mee." data-bm="Jaya KopiTiam menyajikan sarapan tradisional sejak 2013. Kedai Kota Permai mengekalkan hidangan klasik: nasi lemak ayam goreng atau rendang, roti bakar kaya, nasi goreng dan mi." data-zh="Jaya KopiTiam 自 2013 年起供应传统早餐。Kota Permai 分店保留经典：炸鸡或仁当鸡椰浆饭、咖椰吐司、炒饭与面食。">Jaya KopiTiam has been serving traditional breakfast since 2013. The Kota Permai shop keeps the classics close: nasi lemak with fried or rendang chicken, kaya toast, fried rice and mee.</p>
       <p class="story-p" data-en="Guests come for satisfying portions, tasty coffee and easy ordering. There is also a Jaya KopiTiam outlet in Taman Idaman, Simpang Ampat." data-bm="Tetamu datang untuk hidangan yang mengenyangkan, kopi yang sedap dan pesanan yang mudah. Terdapat juga cawangan Jaya KopiTiam di Taman Idaman, Simpang Ampat." data-zh="顾客为丰盛的分量、好喝的咖啡与便捷的点餐而来。此外，Jaya KopiTiam 在新邦安拔 Taman Idaman 也设有分店。">Guests come for satisfying portions, tasty coffee and easy ordering. There is also a Jaya KopiTiam outlet in Taman Idaman, Simpang Ampat.</p>
@@ -190,20 +202,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="From the Menu Board" data-bm="Dari Papan Menu" data-zh="菜单板精选">From the Menu Board</div>
+        <h2 class="sec-h2" data-en="Breakfast, the kopitiam way." data-bm="Sarapan, cara kopitiam." data-zh="咖啡店式的传统早餐。">Breakfast, the kopitiam way.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Nasi Lemak" data-bm="Nasi Lemak" data-zh="椰浆饭">Nasi Lemak</span><h3 class="menu-name">Nasi Lemak Ayam Goreng</h3></div><div class="menu-price">RM12.00</div></div><p class="menu-desc" data-en="Coconut rice with fried chicken, a breakfast favourite." data-bm="Nasi lemak dengan ayam goreng, kegemaran untuk sarapan." data-zh="椰浆饭配炸鸡，早餐人气之选。">Coconut rice with fried chicken, a breakfast favourite.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Nasi Lemak Ayam Rendang</h3></div><div class="menu-price">RM12.00</div></div><p class="menu-desc" data-en="Coconut rice with rendang chicken." data-bm="Nasi lemak dengan ayam rendang." data-zh="椰浆饭配仁当鸡。">Coconut rice with rendang chicken.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Sweet &amp; Sour Chicken Rice with Egg</h3></div><div class="menu-price">RM12.00</div></div><p class="menu-desc" data-en="Rice with sweet and sour chicken and egg." data-bm="Nasi ayam masam manis bersama telur." data-zh="糖醋鸡饭配蛋。">Rice with sweet and sour chicken and egg.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Jaya Fried Rice with Egg</h3></div><div class="menu-price">RM12.00</div></div><p class="menu-desc" data-en="The house fried rice, served with egg." data-bm="Nasi goreng istimewa kedai, dihidang bersama telur." data-zh="招牌炒饭，配蛋。">The house fried rice, served with egg.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Breakfast" data-bm="Sarapan" data-zh="早餐">Breakfast</span><h3 class="menu-name">Jaya Special Breakfast</h3></div><div class="menu-price">RM12.00</div></div><p class="menu-desc" data-en="A breakfast plate from the Jaya menu." data-bm="Hidangan sarapan daripada menu Jaya." data-zh="Jaya 菜单上的早餐拼盘。">A breakfast plate from the Jaya menu.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Kaya Toast &amp; Kopi</h3></div></div><p class="menu-desc" data-en="A simple classic, with coffee guests say is a pleasant surprise." data-bm="Klasik yang ringkas, dengan kopi yang mengejutkan tetamu." data-zh="简单经典的咖椰吐司，搭配让顾客惊喜的咖啡。">A simple classic, with coffee guests say is a pleasant surprise.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>4.1</strong> / 5 · 584 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The Nasi Lemak Ayam Goreng was really nice, with delicious flavours and satisfying portions. The Kaya Toast was good too — a simple yet enjoyable classic!”</p><footer class="rev-src">Andrew Ang · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Great place for breakfast with a really positive vibe to start the day. Ordering is easy and the service is fast”</p><footer class="rev-src">Liz Ali · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“First time here, the Rendang Chicken Nasi Lemak was tasty and the portion they served also value for  money. Out of surprise, their coffee also very 👍🏻.”</p><footer class="rev-src">Carbon Lim · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="Morning reviews from our guests." data-bm="Ulasan pagi daripada tetamu kami." data-zh="宾客的早餐好评。">Morning reviews from our guests.</h2></div><div class="rating-badge">★ <strong>4.1</strong> / 5 · 584 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The Nasi Lemak Ayam Goreng was really nice, with delicious flavours and satisfying portions. The Kaya Toast was good too — a simple yet enjoyable classic!”</p><footer class="rev-src">Andrew Ang · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Great place for breakfast with a really positive vibe to start the day. Ordering is easy and the service is fast”</p><footer class="rev-src">Liz Ali · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“First time here, the Rendang Chicken Nasi Lemak was tasty and the portion they served also value for  money. Out of surprise, their coffee also very 👍🏻.”</p><footer class="rev-src">Carbon Lim · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Reserve a breakfast table." data-bm="Tempah meja sarapan." data-zh="预订早餐座位。">Reserve a breakfast table.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Jaya KopiTiam 嘉陽咖啡店." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Jaya KopiTiam 嘉陽咖啡店." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Jaya KopiTiam 嘉陽咖啡店 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Jaya KopiTiam 嘉陽咖啡店.</p>
     </div>
     <div class="book-card">
