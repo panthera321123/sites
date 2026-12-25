@@ -124,17 +124,24 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Portafilla: modern coffee bar, deep espresso */
+/* Portafilla: modern specialty coffee bar. Sage green + charcoal, bold grotesk headlines, flat edges, menu-board lines. */
 .v-portafilla .hero { align-items: flex-end; }
-.v-portafilla .hero-h1 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.03em; text-transform: none; }
-.v-portafilla .sec-h2 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+.v-portafilla .hero-h1 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.0; max-width: 900px; }
+.v-portafilla .sec-h2 { font-family: "Syne", sans-serif; font-weight: 700; letter-spacing: -0.025em; }
+.v-portafilla .brand-name { letter-spacing: 0.2em; }
+.v-portafilla .hero-kicker { color: #CFE3D3; }
 .v-portafilla .menu-card { border-radius: 0; border: 0; border-bottom: 2px solid var(--ink); background: transparent; padding-left: 0; padding-right: 0; }
 .v-portafilla .menu-card:hover { transform: none; box-shadow: none; }
+.v-portafilla .menu-grid { gap: 8px 48px; }
 .v-portafilla .gal-item { border-radius: 0; }
+.v-portafilla .gal-grid { gap: 10px; }
 .v-portafilla .story-media { border-radius: 0; }
-.v-portafilla .btn { border-radius: 2px; }
+.v-portafilla .rev-card { border-radius: 0; }
+.v-portafilla .book-card { border-radius: 0; box-shadow: 12px 12px 0 rgba(62,92,74,0.18); }
+.v-portafilla .btn { border-radius: 0; }
+.v-portafilla .field input, .v-portafilla .field select, .v-portafilla .field textarea { border-radius: 0; }
 .v-portafilla .visit-box { border-radius: 0; background: linear-gradient(135deg, #161412 0%, #24382C 70%, #3E5C4A 100%); }
-.v-portafilla .book-card { border-radius: 0; }
+.v-portafilla .kicker::before { content: "/ "; }
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -179,7 +186,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="The Coffee Bar" data-bm="Bar Kopi" data-zh="咖啡吧">The Coffee Bar</div>
       <h2 class="sec-h2" data-en="Good cups, warm service, and a wall full of stories." data-bm="Cawan yang baik, layanan mesra dan dinding penuh cerita." data-zh="好咖啡、暖心服务，以及一面写满故事的墙。">Good cups, warm service, and a wall full of stories.</h2>
       <p class="story-p" data-en="Portafilla brews specialty coffee, including Ethiopia beans, alongside ceremonial grade matcha. Guests often mention the friendly service and the photo spots around the shop." data-bm="Portafilla membancuh kopi istimewa, termasuk biji Ethiopia, bersama matcha gred upacara. Tetamu sering menyebut layanan mesra dan sudut bergambar di sekitar kedai." data-zh="Portafilla 冲煮包括埃塞俄比亚豆在内的精品咖啡，并供应仪式级抹茶。顾客常提到亲切的服务与店内的拍照角落。">Portafilla brews specialty coffee, including Ethiopia beans, alongside ceremonial grade matcha. Guests often mention the friendly service and the photo spots around the shop.</p>
       <p class="story-p" data-en="The team also runs coffee catering for celebrations, with pop-ups at places like Hin Bus Depot. Stop by for a pecan praline coffee, an earl grey matcha or a slice of cake." data-bm="Pasukan ini turut menyediakan katering kopi untuk majlis, dengan pop-up di tempat seperti Hin Bus Depot. Singgah untuk pecan praline coffee, earl grey matcha atau sepotong kek." data-zh="团队也为庆典提供咖啡外烩服务，并曾在 Hin Bus Depot 等地开设快闪。欢迎来一杯碧根果焦糖咖啡、伯爵抹茶，或一块蛋糕。">The team also runs coffee catering for celebrations, with pop-ups at places like Hin Bus Depot. Stop by for a pecan praline coffee, an earl grey matcha or a slice of cake.</p>
@@ -192,20 +199,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="On the Bar" data-bm="Di Bar" data-zh="吧台精选">On the Bar</div>
+        <h2 class="sec-h2" data-en="Pulled, poured, whisked." data-bm="Diekstrak, dituang, diputar." data-zh="萃取、倾注、刷抹茶。">Pulled, poured, whisked.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Signature" data-bm="Istimewa" data-zh="招牌">Signature</span><h3 class="menu-name">Pecan Praline Coffee</h3></div></div><p class="menu-desc" data-en="A guest favourite, sweet and nutty over espresso and milk." data-bm="Kegemaran tetamu, manis dan bernuansa kekacang dengan espresso dan susu." data-zh="顾客最爱，浓缩咖啡与牛奶融合香甜坚果风味。">A guest favourite, sweet and nutty over espresso and milk.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Matcha" data-bm="Matcha" data-zh="抹茶">Matcha</span><h3 class="menu-name">Earl Grey Matcha</h3></div></div><p class="menu-desc" data-en="Ceremonial grade matcha with the bergamot lift of earl grey." data-bm="Matcha gred upacara dengan aroma bergamot earl grey." data-zh="仪式级抹茶融入伯爵茶的佛手柑香气。">Ceremonial grade matcha with the bergamot lift of earl grey.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Ethiopia Specialty Coffee</h3></div></div><p class="menu-desc" data-en="Specialty coffee brewed with Ethiopia beans." data-bm="Kopi istimewa yang dibancuh dengan biji Ethiopia." data-zh="以埃塞俄比亚咖啡豆冲煮的精品咖啡。">Specialty coffee brewed with Ethiopia beans.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Iced Latte with Oat Milk</h3></div></div><p class="menu-desc" data-en="A smooth iced latte made with oat milk." data-bm="Latte ais yang licin dengan susu oat." data-zh="顺滑的燕麦奶冰拿铁。">A smooth iced latte made with oat milk.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Refreshers" data-bm="Minuman Segar" data-zh="清爽饮品">Refreshers</span><h3 class="menu-name">Passion Tea</h3></div></div><p class="menu-desc" data-en="A bright, refreshing tea for warm afternoons." data-bm="Teh yang menyegarkan untuk petang yang panas." data-zh="清新爽口的热情果茶，适合炎热午后。">A bright, refreshing tea for warm afternoons.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Pastry, Dessert &amp; Coffee Catering</h3></div></div><p class="menu-desc" data-en="Cakes and pastries in the shop, plus coffee catering for events and celebrations." data-bm="Kek dan pastri di kedai, serta katering kopi untuk acara dan majlis." data-zh="店内供应蛋糕与糕点，并为活动与庆典提供咖啡外烩。">Cakes and pastries in the shop, plus coffee catering for events and celebrations.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>4.9</strong> / 5 · 131 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“luv the pecan praline coffee and the earl grey matcha! plus the good service by staff :3 + good photo spot”</p><footer class="rev-src">kio crush · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“It&#x27;s specialty coffee using Ethiopia bean is perfectly suit my taste.”</p><footer class="rev-src">MHH · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Great coffee! Recommended by my adik. Tak sangka the coffee bean suit to my taste.”</p><footer class="rev-src">Na Mj · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What the regulars say." data-bm="Apa kata pelanggan tetap." data-zh="熟客怎么说。">What the regulars say.</h2></div><div class="rating-badge">★ <strong>4.9</strong> / 5 · 131 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“luv the pecan praline coffee and the earl grey matcha! plus the good service by staff :3 + good photo spot”</p><footer class="rev-src">kio crush · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“It&#x27;s specialty coffee using Ethiopia bean is perfectly suit my taste.”</p><footer class="rev-src">MHH · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Great coffee! Recommended by my adik. Tak sangka the coffee bean suit to my taste.”</p><footer class="rev-src">Na Mj · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Grab a seat at the bar." data-bm="Dapatkan tempat di bar." data-zh="在吧台预留座位。">Grab a seat at the bar.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Portafilla." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Portafilla." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Portafilla 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Portafilla.</p>
     </div>
     <div class="book-card">
