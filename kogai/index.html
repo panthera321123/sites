@@ -124,19 +124,29 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Kogai: refined Japanese, ink and vermilion */
+/* Kogai: zen Japanese izakaya. Ink, warm timber and vermilion, vertical accent label, crisp edges, calm spacing. */
 .v-kogai .hero { align-items: flex-end; }
-.v-kogai .hero-content { max-width: 820px; }
+.v-kogai .hero-content { max-width: 820px; position: relative; }
 .v-kogai .hero-h1 { letter-spacing: 0.005em; }
-.v-kogai .kicker { letter-spacing: 0.28em; }
-.v-kogai .menu-card { border-radius: 2px; border-top: 2px solid var(--accent); }
-.v-kogai .gal-item { border-radius: 2px; }
+.v-kogai .hero-kicker { color: #F4C9BF; letter-spacing: 0.32em; }
+.v-kogai .brand-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0.24em; font-size: 26px; }
+.v-kogai .kicker { letter-spacing: 0.3em; }
+.v-kogai .kicker::before { content: ""; display: inline-block; width: 8px; height: 8px; background: #B23A2E; margin-right: 10px; vertical-align: middle; }
 .v-kogai .story-media { border-radius: 2px; }
-.v-kogai .btn { border-radius: 2px; }
-.v-kogai .book-card { border-radius: 2px; }
-.v-kogai .rev-card { border-radius: 2px; }
-.v-kogai .visit-box { border-radius: 2px; background: linear-gradient(135deg, #1A1614 0%, #6E221B 65%, #B23A2E 100%); }
-.v-kogai .brand-name { letter-spacing: 0.18em; }
+.v-kogai .story-grid { position: relative; }
+.v-kogai .menu-card { border-radius: 0; border: 1px solid rgba(30,26,23,0.12); border-top: 2px solid #B23A2E; }
+.v-kogai .menu-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 24px; }
+.v-kogai .gal-item { border-radius: 0; }
+.v-kogai .gal-grid { gap: 12px; }
+.v-kogai .rev-card { border-radius: 0; }
+.v-kogai .book-card { border-radius: 0; }
+.v-kogai .btn { border-radius: 0; letter-spacing: 0.16em; }
+.v-kogai .field input, .v-kogai .field select, .v-kogai .field textarea { border-radius: 0; }
+.v-kogai .visit-box { border-radius: 0; background: linear-gradient(135deg, #1A1614 0%, #6E221B 65%, #B23A2E 100%); }
+.v-kogai .tint { background: #EFE8DC; }
+@media (min-width: 1100px) {
+  .v-kogai .hero-content::before { content: "幸 外"; position: absolute; right: -300px; bottom: 0; writing-mode: vertical-rl; font-family: "Instrument Serif", Georgia, serif; font-size: 34px; letter-spacing: 0.3em; color: rgba(255,255,255,0.78); border-left: 1px solid rgba(255,255,255,0.4); padding-left: 16px; }
+}
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -181,7 +191,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="The Kōgai Setting" data-bm="Suasana Kōgai" data-zh="Kōgai 的空间">The Kōgai Setting</div>
       <h2 class="sec-h2" data-en="A mini getaway to Japan in Tanjung Bungah." data-bm="Percutian mini ke Jepun di Tanjung Bungah." data-zh="在丹绒武雅，来一场迷你日本之旅。">A mini getaway to Japan in Tanjung Bungah.</h2>
       <p class="story-p" data-en="Kōgai opened in Tanjung Bungah with a relaxing atmosphere and strong Japanese vibes, from the vermilion gate and lanterns at the entrance to the timber-lined dining room. The kitchen is led by a Japanese chef with over 40 years of experience." data-bm="Kōgai dibuka di Tanjung Bungah dengan suasana santai dan nuansa Jepun yang kuat, daripada gerbang merah dan tanglung di pintu masuk hingga ruang makan berlapik kayu. Dapur diketuai cef Jepun dengan pengalaman lebih 40 tahun." data-zh="Kōgai 在丹绒武雅开业，氛围悠闲、日式风情浓厚，从入口的朱红鸟居与灯笼，到木饰用餐区皆是如此。厨房由拥有超过 40 年经验的日本厨师主理。">Kōgai opened in Tanjung Bungah with a relaxing atmosphere and strong Japanese vibes, from the vermilion gate and lanterns at the entrance to the timber-lined dining room. The kitchen is led by a Japanese chef with over 40 years of experience.</p>
       <p class="story-p" data-en="The menu ranges across sushi, norigami, ramen and grilled dishes, with lunch sets at midday and kakigori served through the day. Indoor and outdoor seating are available." data-bm="Menu merangkumi sushi, norigami, ramen dan hidangan panggang, dengan set makan tengah hari dan kakigori sepanjang hari. Tempat duduk dalam dan luar disediakan." data-zh="菜单涵盖寿司、海苔卷、拉面与烧烤料理，午间提供午餐套餐，刨冰全日供应。设有室内与户外座位。">The menu ranges across sushi, norigami, ramen and grilled dishes, with lunch sets at midday and kakigori served through the day. Indoor and outdoor seating are available.</p>
@@ -194,20 +204,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="From the Chef&#x27;s Kitchen" data-bm="Dari Dapur Cef" data-zh="主厨料理精选">From the Chef&#x27;s Kitchen</div>
+        <h2 class="sec-h2" data-en="Japanese craft, plated with care." data-bm="Seni masakan Jepun, dihidang dengan teliti." data-zh="日式匠心，用心呈献。">Japanese craft, plated with care.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Signature" data-bm="Istimewa" data-zh="招牌">Signature</span><h3 class="menu-name">Salmon Mango Norigami</h3></div></div><p class="menu-desc" data-en="Crispy on the outside, with fresh salmon and a touch of mango sweetness." data-bm="Rangup di luar, dengan salmon segar dan sedikit kemanisan mangga." data-zh="外层酥脆，搭配新鲜三文鱼与芒果的清甜。">Crispy on the outside, with fresh salmon and a touch of mango sweetness.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Unagi Avocado Norigami</h3></div></div><p class="menu-desc" data-en="Creamy avocado paired with rich unagi." data-bm="Avokado berkrim dipadankan dengan unagi yang kaya rasa." data-zh="绵密牛油果搭配浓郁鳗鱼。">Creamy avocado paired with rich unagi.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Pepper Tuna Tataki</h3></div></div><p class="menu-desc" data-en="Fresh, light and full of flavour." data-bm="Segar, ringan dan penuh rasa." data-zh="新鲜清爽，风味十足。">Fresh, light and full of flavour.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Ramen" data-bm="Ramen" data-zh="拉面">Ramen</span><h3 class="menu-name">Kazan Ramen</h3></div></div><p class="menu-desc" data-en="A hearty bowl with rich broth and well-cooked noodles." data-bm="Semangkuk ramen yang mengenyangkan dengan kuah pekat dan mi yang dimasak sempurna." data-zh="汤头浓郁、面条恰到好处的丰盛拉面。">A hearty bowl with rich broth and well-cooked noodles.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Lunch" data-bm="Makan Tengah Hari" data-zh="午餐">Lunch</span><h3 class="menu-name">Lunch Sets</h3></div></div><p class="menu-desc" data-en="Midday sets such as the Gyoza Ramen Set and Salmon Mentaiyaki Set." data-bm="Set tengah hari seperti Set Ramen Gyoza dan Set Salmon Mentaiyaki." data-zh="午市套餐，如饺子拉面套餐与明太子烤三文鱼套餐。">Midday sets such as the Gyoza Ramen Set and Salmon Mentaiyaki Set.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Dessert" data-bm="Pencuci Mulut" data-zh="甜点">Dessert</span><h3 class="menu-name">Kakigori &amp; House-Made Ice Cream</h3></div></div><p class="menu-desc" data-en="Kakigori served through the day, plus goma and matcha ice cream made from scratch." data-bm="Kakigori sepanjang hari, serta aiskrim bijan dan matcha buatan sendiri." data-zh="刨冰全日供应，另有自制芝麻与抹茶冰淇淋。">Kakigori served through the day, plus goma and matcha ice cream made from scratch.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>4.3</strong> / 5 · 183 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“This place is great - the food is really fresh and delicious, the decor is awesome with a Japanese vibe, and the shrine sign at the entrance is absolutely amazing.”</p><footer class="rev-src">IKON Hu · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The food was nicely portioned and generally tasted good. The servers were attentive and service was prompt.”</p><footer class="rev-src">Jay Cee · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“A solid Japanese restaurant. Ordered the ochazuke, pepper tuna tataki, tori teriyaki, warabi mochi, and mitarashi dango.”</p><footer class="rev-src">natasha balacuit · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="Words from our dinner guests." data-bm="Kata-kata tetamu makan malam kami." data-zh="晚餐宾客的评价。">Words from our dinner guests.</h2></div><div class="rating-badge">★ <strong>4.3</strong> / 5 · 183 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“This place is great - the food is really fresh and delicious, the decor is awesome with a Japanese vibe, and the shrine sign at the entrance is absolutely amazing.”</p><footer class="rev-src">IKON Hu · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The food was nicely portioned and generally tasted good. The servers were attentive and service was prompt.”</p><footer class="rev-src">Jay Cee · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“A solid Japanese restaurant. Ordered the ochazuke, pepper tuna tataki, tori teriyaki, warabi mochi, and mitarashi dango.”</p><footer class="rev-src">natasha balacuit · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Reserve your table for lunch or dinner." data-bm="Tempah meja untuk makan tengah hari atau malam." data-zh="预订午餐或晚餐座位。">Reserve your table for lunch or dinner.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Kōgai." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Kōgai." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Kōgai 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Kōgai.</p>
     </div>
     <div class="book-card">
