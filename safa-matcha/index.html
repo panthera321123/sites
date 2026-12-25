@@ -124,16 +124,32 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Safa Matcha: calm cha-house, airy greens */
+/* Safa Matcha: Kyoto-minimal cha house. Sage, cream, generous whitespace, quiet type, note-card details. */
 .v-safa-matcha .hero { align-items: center; }
-.v-safa-matcha .hero-content { max-width: 760px; }
-.v-safa-matcha .hero-h1 { font-weight: 400; letter-spacing: -0.02em; }
+.v-safa-matcha .hero-bg { filter: saturate(0.9); }
+.v-safa-matcha .hero-content { max-width: 720px; }
+.v-safa-matcha .hero-kicker { letter-spacing: 0.34em; font-weight: 400; }
+.v-safa-matcha .hero-h1 { letter-spacing: -0.01em; max-width: 640px; }
+.v-safa-matcha .hero-sub { max-width: 540px; }
+.v-safa-matcha .brand-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0.22em; font-size: 22px; }
+.v-safa-matcha .pad { padding: 120px 0; }
+.v-safa-matcha .kicker { font-weight: 400; letter-spacing: 0.3em; }
 .v-safa-matcha .kicker::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent); vertical-align: middle; margin-right: 10px; }
-.v-safa-matcha .menu-card { border-radius: 28px 6px 28px 6px; background: linear-gradient(160deg, #fff 0%, #f3f6ec 100%); }
-.v-safa-matcha .gal-item { border-radius: 28px 6px 28px 6px; }
-.v-safa-matcha .story-media { border-radius: 40px 8px 40px 8px; }
-.v-safa-matcha .visit-box { background: linear-gradient(135deg, #172013 0%, #2F4D24 55%, #4F7A3A 100%); }
-.v-safa-matcha .book-card { border-radius: 28px 8px 28px 8px; }
+.v-safa-matcha .sec-h2 { max-width: 620px; }
+.v-safa-matcha .story-grid { gap: 90px; }
+.v-safa-matcha .story-media { border-radius: 2px; box-shadow: none; }
+.v-safa-matcha .story-media::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255,255,255,0.7); pointer-events: none; }
+.v-safa-matcha .menu-card { border-radius: 2px; border: 1px solid rgba(79,122,58,0.18); background: #FCFDF9; box-shadow: none; }
+.v-safa-matcha .menu-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 24px; }
+.v-safa-matcha .menu-tag { background: transparent; padding-left: 0; letter-spacing: 0.22em; }
+.v-safa-matcha .gal-item { border-radius: 2px; box-shadow: none; }
+.v-safa-matcha .gal-grid { gap: 12px; }
+.v-safa-matcha .rev-card { border-radius: 2px; background: #FCFDF9; }
+.v-safa-matcha .book-card { border-radius: 2px; box-shadow: none; }
+.v-safa-matcha .btn { border-radius: 2px; letter-spacing: 0.18em; }
+.v-safa-matcha .visit-box { border-radius: 2px; background: linear-gradient(135deg, #172013 0%, #2F4D24 60%, #4F7A3A 100%); }
+.v-safa-matcha .tint { background: #EEF1E6; }
+@media (max-width: 960px) { .v-safa-matcha .pad { padding: 76px 0; } }
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -178,7 +194,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="The Cha House" data-bm="Rumah Teh" data-zh="茶屋">The Cha House</div>
       <h2 class="sec-h2" data-en="Calm, comfy, and whisked to order." data-bm="Tenang, selesa dan dibancuh apabila dipesan." data-zh="宁静舒适，现点现刷。">Calm, comfy, and whisked to order.</h2>
       <p class="story-p" data-en="Safa Matcha calls itself a slow-paced café, and the room matches: pale walls, warm wood tables and quiet corners made for unhurried afternoons. The matcha is imported directly from Japan." data-bm="Safa Matcha menggelar dirinya kafe yang santai, dan suasananya sepadan: dinding cerah, meja kayu hangat dan sudut tenang untuk petang yang tidak tergesa-gesa. Matcha diimport terus dari Jepun." data-zh="Safa Matcha 自称慢步调咖啡馆，空间也与之相符：浅色墙面、温润木桌与安静角落，适合不慌不忙的午后。抹茶直接从日本进口。">Safa Matcha calls itself a slow-paced café, and the room matches: pale walls, warm wood tables and quiet corners made for unhurried afternoons. The matcha is imported directly from Japan.</p>
       <p class="story-p" data-en="The menu moves from matcha and hojicha drinks to rolls, mochi and Japanese-inspired plates such as ayam gepuk, tendon and homemade chicken gyoza. Workshops and matcha festivals appear through the year." data-bm="Menu merangkumi minuman matcha dan hojicha, kek gulung, mochi serta hidangan inspirasi Jepun seperti ayam gepuk, tendon dan gyoza ayam buatan sendiri. Bengkel dan festival matcha diadakan sepanjang tahun." data-zh="菜单从抹茶与焙茶饮品，延伸至卷蛋糕、麻糬，以及 ayam gepuk、天丼、自制鸡肉饺子等日式风味餐点。年内亦不时举办工作坊与抹茶节。">The menu moves from matcha and hojicha drinks to rolls, mochi and Japanese-inspired plates such as ayam gepuk, tendon and homemade chicken gyoza. Workshops and matcha festivals appear through the year.</p>
@@ -191,20 +207,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="From the Tea Counter" data-bm="Dari Kaunter Teh" data-zh="茶席精选">From the Tea Counter</div>
+        <h2 class="sec-h2" data-en="Whisked slowly, served simply." data-bm="Dibancuh perlahan, dihidang ringkas." data-zh="慢慢刷茶，简单奉上。">Whisked slowly, served simply.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Matcha" data-bm="Matcha" data-zh="抹茶">Matcha</span><h3 class="menu-name">Sanzen Matcha Latte</h3></div></div><p class="menu-desc" data-en="Roasted, nutty and not too sweet, a favourite among matcha lovers." data-bm="Beraroma panggang, bernuansa kekacang dan tidak terlalu manis, kegemaran pencinta matcha." data-zh="带烘焙与坚果香气，甜度适中，深受抹茶爱好者喜爱。">Roasted, nutty and not too sweet, a favourite among matcha lovers.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Strawberry Matcha</h3></div></div><p class="menu-desc" data-en="A smooth matcha layered with strawberry, praised for not tasting powdery." data-bm="Matcha licin berlapis strawberi, dipuji kerana tidak terasa serbuk." data-zh="顺滑抹茶与草莓分层，顾客称赞没有粉感。">A smooth matcha layered with strawberry, praised for not tasting powdery.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Dessert" data-bm="Pencuci Mulut" data-zh="甜点">Dessert</span><h3 class="menu-name">Matchamisu</h3></div><div class="menu-price">RM9</div></div><p class="menu-desc" data-en="Matcha-infused tiramisu with silky cream and a bold matcha flavour." data-bm="Tiramisu berperisa matcha dengan krim lembut dan rasa matcha yang pekat." data-zh="抹茶提拉米苏，奶油丝滑，抹茶风味浓郁。">Matcha-infused tiramisu with silky cream and a bold matcha flavour.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Hojicha Swiss Roll</h3></div><div class="menu-price">RM8.50</div></div><p class="menu-desc" data-en="A soft Swiss roll with the roasted depth of hojicha." data-bm="Kek gulung lembut dengan aroma panggang hojicha." data-zh="松软瑞士卷，带焙茶的烘焙香。">A soft Swiss roll with the roasted depth of hojicha.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Kitchen" data-bm="Dapur" data-zh="主食">Kitchen</span><h3 class="menu-name">Tendon</h3></div><div class="menu-price">RM13.90</div></div><p class="menu-desc" data-en="Tempura rice bowl with prawn and a generous mix of vegetables." data-bm="Nasi tempura dengan udang dan pelbagai sayur." data-zh="天妇罗饭，搭配虾与多种蔬菜。">Tempura rice bowl with prawn and a generous mix of vegetables.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Homemade Chicken Gyoza</h3></div><div class="menu-price">RM9</div></div><p class="menu-desc" data-en="House-made chicken gyoza, an easy side to share with matcha." data-bm="Gyoza ayam buatan sendiri, hidangan sampingan yang sesuai dikongsi bersama matcha." data-zh="自制鸡肉饺子，适合搭配抹茶一起分享。">House-made chicken gyoza, an easy side to share with matcha.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>4.3</strong> / 5 · 154 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“Good place for matcha lovers- liked the sanzen matcha latte which was roasted, nutty and not too sweet.”</p><footer class="rev-src">Sarah Lee · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Love the cozy vibe of the cafe, great to have quick work done here while enjoying the matcha.”</p><footer class="rev-src">Noradila · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“As someone who doesn’t usually enjoy ayam gepuk, this is probably the best I’ve had so far!”</p><footer class="rev-src">Salahuddin Ayubi · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="Quiet notes from our guests." data-bm="Catatan tenang daripada tetamu kami." data-zh="宾客的静心分享。">Quiet notes from our guests.</h2></div><div class="rating-badge">★ <strong>4.3</strong> / 5 · 154 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★☆</div><p class="rev-q">“Good place for matcha lovers- liked the sanzen matcha latte which was roasted, nutty and not too sweet.”</p><footer class="rev-src">Sarah Lee · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Love the cozy vibe of the cafe, great to have quick work done here while enjoying the matcha.”</p><footer class="rev-src">Noradila · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“As someone who doesn’t usually enjoy ayam gepuk, this is probably the best I’ve had so far!”</p><footer class="rev-src">Salahuddin Ayubi · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Save a quiet corner." data-bm="Tempah sudut yang tenang." data-zh="预留一处安静角落。">Save a quiet corner.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Safa Matcha." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Safa Matcha." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Safa Matcha 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Safa Matcha.</p>
     </div>
     <div class="book-card">
