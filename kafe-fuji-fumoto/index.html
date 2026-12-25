@@ -124,17 +124,28 @@ a { color: inherit; text-decoration: none; }
   .hero { min-height: 84vh; padding: 110px 0 64px; }
 }
 
-/* Kafe Fuji Fumoto: soft snow-and-berry dessert mood */
+/* Kafe Fuji Fumoto: cute, sweet Japanese dessert cafe. Blush pink, cream, rounded shapes, centered hero, ribbon-soft cards. */
+.v-kafe-fuji-fumoto { background: radial-gradient(1100px 620px at 12% 0%, #FDEFF3 0%, #F8F6F7 55%); }
 .v-kafe-fuji-fumoto .hero { align-items: center; justify-content: center; }
 .v-kafe-fuji-fumoto .hero-content { text-align: center; margin: 0 auto; max-width: 900px; }
 .v-kafe-fuji-fumoto .hero-sub { margin-left: auto; margin-right: auto; }
 .v-kafe-fuji-fumoto .hero-actions { justify-content: center; }
 .v-kafe-fuji-fumoto .hero-h1 { font-style: italic; }
-.v-kafe-fuji-fumoto body, .v-kafe-fuji-fumoto { background: radial-gradient(1200px 600px at 10% 0%, #fbeff3 0%, #F8F6F7 55%); }
-.v-kafe-fuji-fumoto .menu-card { border-radius: 26px; background: linear-gradient(165deg, #ffffff 0%, #fdf3f6 100%); }
-.v-kafe-fuji-fumoto .gal-item { border-radius: 26px; }
-.v-kafe-fuji-fumoto .story-media { border-radius: 32px; }
-.v-kafe-fuji-fumoto .visit-box { background: linear-gradient(135deg, #1E1822 0%, #6E2C48 60%, #B5476A 100%); }
+.v-kafe-fuji-fumoto .hero-kicker { color: #FFD9E4; }
+.v-kafe-fuji-fumoto .hero-kicker::before { content: "❄ "; }
+.v-kafe-fuji-fumoto .hero-kicker::after { content: " ❄"; }
+.v-kafe-fuji-fumoto .brand-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: 0.03em; font-size: 25px; }
+.v-kafe-fuji-fumoto .menu-head { justify-content: center; text-align: center; }
+.v-kafe-fuji-fumoto .rev-head { justify-content: center; text-align: center; }
+.v-kafe-fuji-fumoto .menu-card { border-radius: 28px; border: 1px solid rgba(181,71,106,0.16); background: linear-gradient(165deg, #ffffff 0%, #fdf3f6 100%); box-shadow: 0 14px 30px rgba(181,71,106,0.08); }
+.v-kafe-fuji-fumoto .menu-name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 24px; }
+.v-kafe-fuji-fumoto .gal-item { border-radius: 30px; border: 6px solid #fff; }
+.v-kafe-fuji-fumoto .story-media { border-radius: 36px; border: 8px solid #fff; }
+.v-kafe-fuji-fumoto .rev-card { border-radius: 26px; }
+.v-kafe-fuji-fumoto .book-card { border-radius: 30px; }
+.v-kafe-fuji-fumoto .field input, .v-kafe-fuji-fumoto .field select, .v-kafe-fuji-fumoto .field textarea { border-radius: 16px; }
+.v-kafe-fuji-fumoto .visit-box { border-radius: 36px; background: linear-gradient(135deg, #1E1822 0%, #6E2C48 60%, #B5476A 100%); }
+.v-kafe-fuji-fumoto .tint { background: linear-gradient(180deg, #FBEFF3 0%, #F8F6F7 100%); }
 
 .gal-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -179,7 +190,7 @@ a { color: inherit; text-decoration: none; }
 <section class="pad" id="story">
   <div class="wrap story-grid">
     <div>
-      <div class="kicker" data-en="The Experience" data-bm="Pengalaman Kami" data-zh="空间与风味">The Experience</div>
+      <div class="kicker" data-en="At the Foot of Fuji" data-bm="Di Kaki Gunung Fuji" data-zh="富士山麓">At the Foot of Fuji</div>
       <h2 class="sec-h2" data-en="Desserts staged like miniature landscapes." data-bm="Pencuci mulut yang disusun seperti landskap mini." data-zh="如微型山水般呈现的甜点。">Desserts staged like miniature landscapes.</h2>
       <p class="story-p" data-en="Kafe Fuji Fumoto takes its name from the foot of Mount Fuji, 富士の雪, and brings that calm, Japanese-inspired mood to a bright dessert room with pale wood tables and mossy miniature gardens." data-bm="Kafe Fuji Fumoto mengambil nama daripada kaki Gunung Fuji, 富士の雪, dan membawa suasana tenang berinspirasikan Jepun ke ruang pencuci mulut yang cerah dengan meja kayu cerah dan taman mini berlumut." data-zh="Kafe Fuji Fumoto 取名自富士山麓，富士の雪，将宁静的日式氛围带入明亮的甜点空间，配以浅色木桌与覆满苔藓的微型庭园。">Kafe Fuji Fumoto takes its name from the foot of Mount Fuji, 富士の雪, and brings that calm, Japanese-inspired mood to a bright dessert room with pale wood tables and mossy miniature gardens.</p>
       <p class="story-p" data-en="Expect bingsu with intense flavours and generous ingredients, crisp-edged waffles, celebration cakes and gelato, with friendly service from the team." data-bm="Nikmati bingsu dengan rasa yang pekat dan bahan yang banyak, wafel yang rangup di luar, kek sambutan dan gelato, dengan layanan mesra daripada pasukan." data-zh="这里有风味浓郁、配料丰富的刨冰、外脆内软的华夫饼、庆祝蛋糕与意式冰淇淋，团队服务亲切。">Expect bingsu with intense flavours and generous ingredients, crisp-edged waffles, celebration cakes and gelato, with friendly service from the team.</p>
@@ -192,20 +203,20 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap">
     <div class="menu-head">
       <div>
-        <div class="kicker" data-en="Signature Highlights" data-bm="Sajian Pilihan" data-zh="招牌推荐">Signature Highlights</div>
-        <h2 class="sec-h2" data-en="Crafted to order." data-bm="Disediakan segar setiap pesanan." data-zh="每一份皆现点现制。">Crafted to order.</h2>
+        <div class="kicker" data-en="Sweet Highlights" data-bm="Pilihan Manis" data-zh="甜蜜精选">Sweet Highlights</div>
+        <h2 class="sec-h2" data-en="Bingsu to-go, happiness to stay." data-bm="Bingsu untuk dibawa pulang, kebahagiaan untuk dikenang." data-zh="刨冰带走，幸福留下。">Bingsu to-go, happiness to stay.</h2>
       </div>
       <a href="#reserve" class="btn btn-primary" data-en="Book Your Visit" data-bm="Tempah Kunjungan" data-zh="预约到店品尝">Book Your Visit</a>
     </div>
     <div class="menu-grid"><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Bingsu" data-bm="Bingsu" data-zh="刨冰">Bingsu</span><h3 class="menu-name">Mango Bingsu</h3></div></div><p class="menu-desc" data-en="Refreshing mango bingsu, full of flavour." data-bm="Bingsu mangga yang menyegarkan dan penuh rasa." data-zh="清爽的芒果刨冰，风味十足。">Refreshing mango bingsu, full of flavour.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Kuro Goma Bingsu</h3></div></div><p class="menu-desc" data-en="Premium black sesame bingsu from the new series, topped with cream, mochi and almond flakes." data-bm="Bingsu bijan hitam premium daripada siri baharu, dengan krim, mochi dan kepingan badam." data-zh="全新系列的浓香黑芝麻刨冰，配奶油、麻糬与杏仁片。">Premium black sesame bingsu from the new series, topped with cream, mochi and almond flakes.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Waffle" data-bm="Wafel" data-zh="华夫饼">Waffle</span><h3 class="menu-name">Fuji Fumoto Waffle</h3></div></div><p class="menu-desc" data-en="Crispy on the outside and soft inside." data-bm="Rangup di luar dan lembut di dalam." data-zh="外脆内软。">Crispy on the outside and soft inside.</p></article><article class="menu-card"><div class="menu-top"><div><span class="menu-tag" data-en="Seasonal" data-bm="Bermusim" data-zh="季节限定">Seasonal</span><h3 class="menu-name">Strawberry Christmas Combo Set</h3></div></div><p class="menu-desc" data-en="A festive strawberry set from the seasonal menu." data-bm="Set strawberi perayaan daripada menu bermusim." data-zh="季节菜单中的草莓节日套餐。">A festive strawberry set from the seasonal menu.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Celebration Cakes</h3></div></div><p class="menu-desc" data-en="Decorated whole cakes, including Christmas specials." data-bm="Kek penuh yang dihias, termasuk istimewa Krismas." data-zh="精致装饰的整个蛋糕，包括圣诞特别款。">Decorated whole cakes, including Christmas specials.</p></article><article class="menu-card"><div class="menu-top"><div><h3 class="menu-name">Gelato &amp; Coffee</h3></div></div><p class="menu-desc" data-en="Gelato treats and coffee to finish a sweet visit." data-bm="Gelato dan kopi untuk melengkapkan kunjungan manis." data-zh="意式冰淇淋与咖啡，为甜蜜时光画上句点。">Gelato treats and coffee to finish a sweet visit.</p></article></div>
   </div>
 </section>
-<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="What guests remember." data-bm="Apa yang diingati tetamu." data-zh="宾客难忘的味蕾记忆。">What guests remember.</h2></div><div class="rating-badge">★ <strong>5.0</strong> / 5 · 53 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Very cosy Japanese inspired dessert cafe. Came to try their bingsu &amp; it&#x27;s really good. Flavours are intense with generous ingredients.”</p><footer class="rev-src">Cher Ong · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The Fuji Fumoto Waffle was delicious, crispy on the outside and soft inside. The Mango Bingsu was refreshing and full of flavour too! 🥭🍧”</p><footer class="rev-src">Bee Meng Wei · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Had such a lovely experience at Fuji Fumoto! It’s a new cafe, and the owner was super kind and welcoming.”</p><footer class="rev-src">Nurfadila Yunus · Google Review</footer></blockquote></div></div></section>
+<section class="pad tint" id="reviews"><div class="wrap"><div class="rev-head"><div><div class="kicker" data-en="Guest Impressions" data-bm="Ulasan Tetamu" data-zh="顾客真实口碑">Guest Impressions</div><h2 class="sec-h2" data-en="Sweet words from our guests." data-bm="Kata-kata manis daripada tetamu kami." data-zh="宾客的甜蜜好评。">Sweet words from our guests.</h2></div><div class="rating-badge">★ <strong>5.0</strong> / 5 · 53 Google Reviews</div></div><div class="rev-grid"><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Very cosy Japanese inspired dessert cafe. Came to try their bingsu &amp; it&#x27;s really good. Flavours are intense with generous ingredients.”</p><footer class="rev-src">Cher Ong · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“The Fuji Fumoto Waffle was delicious, crispy on the outside and soft inside. The Mango Bingsu was refreshing and full of flavour too! 🥭🍧”</p><footer class="rev-src">Bee Meng Wei · Google Review</footer></blockquote><blockquote class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-q">“Had such a lovely experience at Fuji Fumoto! It’s a new cafe, and the owner was super kind and welcoming.”</p><footer class="rev-src">Nurfadila Yunus · Google Review</footer></blockquote></div></div></section>
 <section class="pad" id="reserve">
   <div class="wrap book-wrap">
     <div>
       <div class="kicker" data-en="Table Reservations" data-bm="Tempahan Meja" data-zh="在线订座预约">Table Reservations</div>
-      <h2 class="sec-h2" data-en="Hold your table in seconds." data-bm="Tempah meja anda dalam beberapa saat." data-zh="轻松几步，预留您的专属座位。">Hold your table in seconds.</h2>
+      <h2 class="sec-h2" data-en="Save a sweet spot." data-bm="Tempah tempat manis anda." data-zh="预留您的甜蜜座位。">Save a sweet spot.</h2>
       <p class="story-p" data-en="Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Kafe Fuji Fumoto." data-bm="Pilih tarikh, masa pilihan dan bilangan tetamu. Pengesahan segera dengan pautan mesej terus kepada Kafe Fuji Fumoto." data-zh="选择日期、时段与人数，即刻生成预约凭证，并可一键发送至 Kafe Fuji Fumoto 确认。">Choose your date, preferred time, and party size. Instant confirmation with one-tap messaging directly to Kafe Fuji Fumoto.</p>
     </div>
     <div class="book-card">
