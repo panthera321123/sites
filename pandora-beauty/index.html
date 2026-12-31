@@ -8,11 +8,12 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f2027">
 <meta property="og:title" content="Pandora Beauty & Spa Centre, Penang">
-<meta property="og:description" content="Up the red stairs. One face at a time.">
-<meta property="og:image" content="img/share.jpg">
+<meta property="og:description" content="Up past the red wall. One face at a time. Facials by Ms. Junnie at 64 Lorong Selamat, George Town.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://panthera321123.github.io/sites/pandora-beauty/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://panthera321123.github.io/sites/pandora-beauty/img/share.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#facials" data-k="skip">Skip to the facials</a>
@@ -29,10 +30,10 @@
 <!-- Opening 1: walk in -->
 <section class="stage" id="stage" data-stop="street" aria-label="Walk through the shop">
   <picture class="poster"><img id="poster" src="img/front-800.webp" alt="The Pandora shopfront on Lorong Selamat, with its large black sign" width="800" height="1646" fetchpriority="high"></picture>
-  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="film" id="film" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
   <div class="hero" id="hero">
-    <h1><span data-k="h1a">Up the red stairs.</span> <span data-k="h1b">One face at a time.</span></h1>
+    <h1><span data-k="h1a">Up past the red wall.</span> <span data-k="h1b">One face at a time.</span></h1>
     <p class="lede" data-k="lede">Facials by Ms. Junnie, upstairs at 64 Lorong Selamat, George Town.</p>
     <p class="proof"><a href="#reviews"><b>4.7</b><i class="stars" style="--s:4.7" aria-hidden="true"></i><span data-k="proof">from 17 Google reviews</span></a><span class="open" id="open"></span></p>
     <p class="acts"><a class="btn" href="#book" data-k="book">Book a facial</a><button type="button" class="btn line" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h4v-4h4V8h5"/></svg><span data-k="goup">Go upstairs</span></button></p>
@@ -42,7 +43,7 @@
     <p class="acts"><a class="btn" id="capA" href="#book"></a><button type="button" class="btn line" id="capN"></button></p>
   </div>
   <ol class="stops" id="stops"></ol>
-  <p class="note3d" id="note3d" hidden data-k="note3d">3D walk-through modelled from a video of the shop. Drag to look around.</p>
+  <button type="button" class="btn line jump" id="jump" hidden data-k="jump">Skip</button>
 </section>
 
 <!-- Opening 2: straight to the point -->
@@ -58,12 +59,12 @@
 <section class="board" id="facials">
   <div class="bh"><h2 data-k="fh">Six facials, prices up front.</h2><p data-k="fp">These are starting prices. Ms. Junnie gives you the final one after she has looked at your skin, before anything begins.</p></div>
   <div class="menu" id="menu"></div>
-  <figure class="room"><img src="img/room.webp" alt="The treatment room: a made-up bed with a teal towel, brown wall, brass lamp and a trolley of bottles" width="1100" height="1375" loading="lazy"><figcaption data-k="roomc">The treatment room, redrawn in 3D from our video</figcaption></figure>
+  <figure class="room"><img src="img/bed.webp" alt="Pandora's treatment room: a bed with white sheets, a cream pillow and a magnifier lamp" width="1200" height="1377" loading="lazy"></figure>
 </section>
 
 <section class="junnie" id="junnie">
   <canvas class="vine" data-c="#8f0a16" aria-hidden="true"></canvas>
-  <figure><img src="img/junnie.webp" alt="Ms. Junnie at her white desk" width="1000" height="1080" loading="lazy"></figure>
+  <figure><video id="meet" src="clip/back.mp4" poster="img/junnie.webp" muted playsinline preload="none" width="696" height="1248" aria-label="Walking back to Ms. Junnie at her white desk"></video></figure>
   <div class="jt"><h2 data-k="jh">She looks before she touches.</h2>
   <p class="big" data-k="jp1">You sit down at the white desk first. Ms. Junnie checks your skin, asks what's been bothering you, and tells you which facial makes sense today.</p>
   <p data-k="jp2">Then she does it herself, start to finish. It's one customer at a time up here, so you aren't passed between staff.</p>
@@ -71,10 +72,9 @@
 </section>
 
 <section class="reviews" id="reviews">
-  <div class="rh"><h2 data-k="rh">15 of 17 people gave her five stars.</h2><p data-k="rp">One flower for every Google review the shop has, including the 4-star and the 1-star.</p></div>
-  <div class="garden" id="garden" role="img" aria-label="Seventeen flowers: fifteen five-star reviews, one four-star, one one-star"></div>
+  <img class="fl" src="img/flowers.webp" alt="The red and yellow flowers at the top of Pandora's stairs" width="1000" height="1793" loading="lazy">
+  <h2 data-k="rh">4.7 on Google, from 17 reviews.</h2>
   <blockquote class="q1"><p lang="en">The service ( wash + clear all the pimples + relieve redness + treatment + mask ) is awesome !</p><footer>極樂魔少, <span data-k="q5">five stars on Google</span></footer></blockquote>
-  <blockquote class="q2"><p lang="en">Love the service &hellip; great facial every time</p><footer>Rione Drevale, <span data-k="qg">on Google</span></footer></blockquote>
   <a class="tl" href="https://www.google.com/maps?cid=9126273155880929036" target="_blank" rel="noopener" data-k="rall">Read all of them on Google</a>
 </section>
 
@@ -89,7 +89,8 @@
     <p class="err" id="err" role="alert"></p>
     <button class="btn" type="submit"><span data-k="send">Send on WhatsApp</span></button>
   </form>
-  <aside class="msg"><img class="desk" src="img/desk.webp" alt="" width="1100" height="733" loading="lazy"><h3 data-k="mh">What Ms. Junnie receives</h3><div class="bub" id="bub"></div><div class="done" id="done" hidden></div></aside>
+  <aside class="msg"><img class="desk" src="img/desk.webp" alt="" width="1100" height="733" loading="lazy"><h3 data-k="mh">What Ms. Junnie receives</h3><div class="bub" id="bub"></div><div class="done" id="done" hidden></div>
+    <form class="pbc" id="pbask"><img src="img/poby-wave.webp" alt="Poby, Pandora's toy poodle mascot, waving" width="400" height="520" loading="lazy"><div><label for="pbq" data-k="pq">Rather just tell Poby?</label><p data-k="pp">Type it like a message. He sorts out the day and time.</p><div class="row"><input id="pbq" maxlength="200" autocomplete="off" placeholder="Saturday 3pm?"><button class="btn" data-k="pg">Ask</button></div></div></form></aside>
 </section>
 
 <section class="find" id="find">
@@ -110,6 +111,6 @@
 <p class="small" data-k="ft2">Concept website by Panthera. Not yet the official site. Shop photos from Google and the shop's own video. Prices and hours to be confirmed by Pandora.</p></footer>
 
 <div class="bar" id="bar"><a class="btn" href="#book" data-k="book">Book a facial</a><button type="button" class="btn line" id="wa" data-k="wa">WhatsApp</button></div>
-<script src="text.js?v=4"></script><script src="script.js?v=4"></script><script src="walk.js?v=4" defer></script>
+<script src="text.js?v=8"></script><script src="script.js?v=8"></script><script src="walk.js?v=8" defer></script><script src="poby.js?v=8" defer></script>
 </body>
 </html>
