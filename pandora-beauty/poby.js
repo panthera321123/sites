@@ -13,10 +13,11 @@ en:{sub:"Pandora's helper dog",ph:'Ask me, or say "Saturday 3pm"',send:'Send',as
  chips:['Book a facial','Which facial for me?','Prices','Where are you?'],
  menu:()=>`Here's the menu, starting prices:\n${FACIALS.map(f=>`${f.en[0]}: ${rm(f)}`).join('\n')}\n\nMs. Junnie tells you the final price after she looks at your skin, before she starts.`,
  one:f=>`${f.en[0]} starts at ${rm(f)}. ${f.en[1]}`,oneC:['Book this one','Other facials'],
- oY:d=>`Yes, open ${d}, 10am to 9pm. If it's a public holiday, check with Ms. Junnie first.`,oN:d=>`No, closed ${d}. She's in Tuesday to Sunday, 10am to 9pm.`,oL:"She's closed for today. Back at 10am on the next open day, Tuesday to Sunday.",
- hours:"Tuesday to Sunday, 10am to 9pm. Closed Mondays, and some public holidays.",
+ oY:d=>`Yes, ${d} from 10am to 9pm, by appointment only. If it's a public holiday, she'll tell you when she confirms.`,oN:d=>`No, closed ${d}. She's in Tuesday to Sunday, 10am to 9pm.`,oL:"She's closed for today. Back at 10am on the next open day, Tuesday to Sunday.",
+ hours:"By appointment only, Tuesday to Sunday, 10am to 9pm. Closed Mondays, and some public holidays.",
+ walk:"It's by appointment only, so please don't just come over. Want me to set up a time?",
  where:"64 Lorong Selamat, George Town. Look for the big black Pandora sign. The business at street level is a different one, so walk in and take the brown stairs with the red wall.",whereC:['Open Google Maps','Which floor?'],
- floor:"Upstairs. When you see the vine painted on the wall, you've found us. Slippers off at the bottom step!",
+ floor:"Upstairs. Slippers off at the bottom step, then come up. Ms. Junnie's desk is at the top!",
  park:"I'm not sure about parking, sorry. Ask Ms. Junnie before you drive over, Lorong Selamat gets busy.",
  long:"I don't have exact times yet. Ms. Junnie can tell you, so you can plan your day.",
  pay:"Google lists debit cards and tap-to-pay by phone. For cash, e-wallet or credit card, check with Ms. Junnie.",
@@ -43,10 +44,10 @@ zh:{sub:'Pandora 的小帮手',ph:'问我，或直接说“星期六下午3点�
  hi:'你好，我是 Poby！护理项目、价钱、怎么上楼我都知道，也可以帮你预约。需要什么呢？',chips:['我要预约','我适合哪一种？','价钱','在哪里？'],
  menu:()=>`这是起价：\n${FACIALS.map(f=>`${f.zh[0]}：${rm(f)}`).join('\n')}\n\nJunnie 看过你的皮肤，会先告诉你最后价钱才开始。`,
  one:f=>`${f.zh[0]}，${rm(f)} 起。${f.zh[1]}`,oneC:['约这个','看其他项目'],
- oY:d=>`${d}有开，早上 10 点到晚上 9 点。如果是公共假期，请先问一声。`,oN:d=>`${d}休息。星期二到星期日，早上 10 点到晚上 9 点营业。`,oL:'今天已经关门了。下一个营业日早上 10 点开门，星期二到星期日。',
- hours:'星期二到星期日，早上 10 点到晚上 9 点。星期一和部分公共假期休息。',
+ oY:d=>`${d}有开，早上 10 点到晚上 9 点，只限预约。如果是公共假期，Junnie 确认时会告诉你。`,oN:d=>`${d}休息。星期二到星期日，早上 10 点到晚上 9 点营业。`,oL:'今天已经关门了。下一个营业日早上 10 点开门，星期二到星期日。',
+ hours:'只限预约，星期二到星期日，早上 10 点到晚上 9 点。星期一和部分公共假期休息。',walk:'只限预约哦，请先约好再来。要我帮你约时间吗？',
  where:'乔治市 Lorong Selamat 64 号。认住黑色大招牌。楼下是另一家店，进门后走红墙旁边的棕色楼梯。',whereC:['打开 Google 地图','在几楼？'],
- floor:'在楼上。看到墙上画的藤蔓就到了。记得把拖鞋放在楼梯口！',park:'停车我不太确定，不好意思。开车来之前先问问 Junnie，Lorong Selamat 常常很多人。',
+ floor:'在楼上。拖鞋放在楼梯口，上去就是 Junnie 的桌子！',park:'停车我不太确定，不好意思。开车来之前先问问 Junnie，Lorong Selamat 常常很多人。',
  long:'确切时间我还没有。可以问 Junnie，方便你安排。',pay:'Google 上写可以用借记卡和手机感应付款。现金、电子钱包或信用卡，请先问 Junnie。',
  junnie:'每一次护理都由 Junnie 亲自做，一次只接待一位客人。她会先看你的皮肤，再告诉你适合做什么。',men:'可以，男生也欢迎！',only:'这里只做脸部护理，没有按摩、美甲或身体护理。',
  group:'她一次只接待一位客人，两位就需要两个时段。可以先问 Junnie 怎么安排。',resume:'继续预约',
@@ -65,10 +66,10 @@ ms:{sub:'Pembantu comel Pandora',ph:'Tanya saya, atau taip "Sabtu 3 petang"',sen
  hi:'Hai, saya Poby! Saya tahu semua rawatan, harga dan jalan naik tangga. Saya juga boleh sediakan tempahan. Nak apa hari ini?',chips:['Nak tempah','Mana sesuai untuk saya?','Harga','Di mana?'],
  menu:()=>`Ini harga permulaan:\n${FACIALS.map(f=>`${f.ms[0]}: ${rm(f)}`).join('\n')}\n\nMs. Junnie beritahu harga akhir selepas melihat kulit anda, sebelum bermula.`,
  one:f=>`${f.ms[0]} bermula ${rm(f)}. ${f.ms[1]}`,oneC:['Tempah yang ini','Rawatan lain'],
- oY:d=>`Ya, ${d} buka, 10 pagi hingga 9 malam. Kalau cuti umum, tanya Ms. Junnie dahulu.`,oN:d=>`Tidak, ${d} tutup. Dia ada Selasa hingga Ahad, 10 pagi hingga 9 malam.`,oL:'Hari ini sudah tutup. Buka semula 10 pagi pada hari kerja seterusnya, Selasa hingga Ahad.',
- hours:'Selasa hingga Ahad, 10 pagi hingga 9 malam. Tutup hari Isnin dan sesetengah cuti umum.',
+ oY:d=>`Ya, ${d} dari 10 pagi hingga 9 malam, dengan temu janji sahaja. Kalau cuti umum, dia akan beritahu semasa mengesahkan.`,oN:d=>`Tidak, ${d} tutup. Dia ada Selasa hingga Ahad, 10 pagi hingga 9 malam.`,oL:'Hari ini sudah tutup. Buka semula 10 pagi pada hari kerja seterusnya, Selasa hingga Ahad.',
+ hours:'Dengan temu janji sahaja, Selasa hingga Ahad, 10 pagi hingga 9 malam. Tutup hari Isnin dan sesetengah cuti umum.',walk:'Dengan temu janji sahaja, jadi jangan terus datang ya. Nak saya aturkan masa?',
  where:'64 Lorong Selamat, George Town. Cari papan tanda hitam Pandora yang besar. Kedai di bawah ialah perniagaan lain, jadi masuk dan naik tangga coklat di sebelah dinding merah.',whereC:['Buka Google Maps','Tingkat berapa?'],
- floor:'Di tingkat atas. Nampak lukisan pokok menjalar di dinding, maknanya dah sampai. Tanggalkan selipar di anak tangga bawah!',park:'Maaf, saya tak pasti tentang parkir. Tanya Ms. Junnie dahulu, Lorong Selamat selalu sibuk.',
+ floor:'Di tingkat atas. Tanggalkan selipar di anak tangga bawah, kemudian naik. Meja Ms. Junnie di atas!',park:'Maaf, saya tak pasti tentang parkir. Tanya Ms. Junnie dahulu, Lorong Selamat selalu sibuk.',
  long:'Saya belum ada masa yang tepat. Ms. Junnie boleh beritahu supaya senang anda rancang.',pay:'Google senaraikan kad debit dan bayaran sentuh telefon. Untuk tunai, e-dompet atau kad kredit, tanya Ms. Junnie.',
  junnie:'Ms. Junnie buat setiap rawatan sendiri, seorang pelanggan pada satu masa. Dia lihat kulit anda dahulu, baru cadangkan yang sesuai.',men:'Boleh, lelaki pun dialu-alukan!',only:'Di sini rawatan muka sahaja. Tiada urutan, kuku atau rawatan badan.',
  group:'Dia layan seorang pelanggan pada satu masa, jadi dua orang perlu dua slot. Tanya Ms. Junnie cara susunannya.',resume:'Sambung tempahan',
@@ -88,6 +89,7 @@ ms:{sub:'Pembantu comel Pandora',ph:'Tanya saya, atau taip "Sabtu 3 petang"',sen
 const K={
  care:/pregnan|breast ?feed|accutane|roaccutane|isotretinoin|eczema|psoriasis|rosacea|infect|bleed|wound|allerg|medication|medicine|surgery|botox|filler|diabet|怀孕|孕妇|哺乳|湿疹|过敏|吃药|服药|手术|发炎|感染|伤口|hamil|mengandung|menyusu|ekzema|\balah(an)?\b|alergi|\bubat|\bluka|jangkitan/,
  machine:/licen[sc]|certif|qualif|legal|safe\b|is it safe|side effect|risk|machine|安全|执照|牌照|证书|副作用|风险|仪器|selamat tak|lesen|sijil|kesan sampingan|mesin|risiko/,
+ walk:/walk.?in|just (come|drop|show)|drop by|(without|no|need|must) (an? )?(appointment|booking)|(need|must|have to) (to )?book|直接(来|去|上门)|不用预约|没有?预约|要预约吗|需要预约|terus datang|tanpa (temu ?janji|tempahan)|(perlu|kena) (temu ?janji|tempah|buat)/,
  change:/cancel|resched|change my (booking|appoint|time)|postpone|改时间|改期|取消预约|换时间|batalkan|tukar masa|tukar tarikh|tangguh/,
  park:/park(ing)?\b|停车|泊车|parkir|letak kereta/,
  floor:/floor|upstairs|stairs|\belevator|(?<!face ?)\blift\b|elevator|几楼|哪一楼|楼上|电梯|tingkat|tangga/,
@@ -159,6 +161,7 @@ function reply(raw,v){const t=tidy(raw);if(!v){const g=tongue(raw);if(g&&ask!=='
  const other=w.h!=null||f||(w.d!=null&&/day\b|tomorrow|tmr|esok|星期|明天|今天/.test(t))||hits.some(k=>['where','hours','pay','park','menu','long','machine','care','change','promo','pain','floor','phone','only','group'].includes(k));
  if(ask==='n'&&!/[?？]/.test(raw)&&(name||!other)){const m=name||raw.replace(/^\s*(?:(?:hi|hello|hey|yes)[, ]+)?(?:i'?m|i am|my name is|it'?s|this is|nama saya|saya|我是|我叫|叫我)\s*/i,'').replace(/[.!。！]+$/,'').trim();if(m&&m.length<40){bk.n=m[0].toUpperCase()+m.slice(1);return step()}}
  if(hits.includes('care'))return say(p.care,[{x:p.noC[0],go:'ask'}],'tilt');
+ if(hits.includes('walk')&&w.d==null&&w.h==null&&!f&&!/^(i|we) (need|want|have|would like) (to |an? )/.test(t))return say(p.walk,bk?[]:[p.chips[0]],'tilt');
  if(hits.includes('group'))return say(p.group,[{x:p.noC[0],go:'ask'},...(bk?[]:[p.chips[0]])],'tilt');
  const wants=BOOK.test(t)||bk||((w.d!=null||w.h!=null)&&(w.h!=null&&!hits.includes('hours')||!hits.some(k=>['hours','change','where','floor','park'].includes(k))));
  if(hits.includes('change')&&!bk)return say(p.change,[{x:p.noC[0],go:'ask'}]);

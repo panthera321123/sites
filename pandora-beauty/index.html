@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pandora Beauty & Spa Centre, Lorong Selamat, Penang</title>
-<meta name="description" content="Facials by Ms. Junnie, upstairs at 64 Lorong Selamat, George Town. Facials from RM98. Open 10am to 9pm, closed Mondays.">
+<meta name="description" content="Facials by Ms. Junnie, upstairs at 64 Lorong Selamat, George Town. Facials from RM98. By appointment only, Tuesday to Sunday.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f2027">
 <meta property="og:title" content="Pandora Beauty & Spa Centre, Penang">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://panthera321123.github.io/sites/pandora-beauty/img/share.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#facials" data-k="skip">Skip to the facials</a>
@@ -35,7 +35,7 @@
   <div class="hero" id="hero">
     <h1><span data-k="h1a">Up past the red wall.</span> <span data-k="h1b">One face at a time.</span></h1>
     <p class="lede" data-k="lede">Facials by Ms. Junnie, upstairs at 64 Lorong Selamat, George Town.</p>
-    <p class="proof"><a href="#reviews"><b>4.7</b><i class="stars" style="--s:4.7" aria-hidden="true"></i><span data-k="proof">from 17 Google reviews</span></a><span class="open" id="open"></span></p>
+    <p class="proof"><a href="#reviews"><b>4.7</b><i class="stars" style="--s:4.7" aria-hidden="true"></i><span data-k="proof">from 17 Google reviews</span></a><span class="open y" data-k="ah">By appointment only</span></p>
     <p class="acts"><a class="btn" href="#book" data-k="book">Book a facial</a><button type="button" class="btn line" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h4v-4h4V8h5"/></svg><span data-k="goup">Go upstairs</span></button></p>
   </div>
   <div class="cap" id="cap" hidden>
@@ -52,19 +52,18 @@
     <h1><span data-k="h2a">Six facials.</span> <span data-k="h2b">One pair of hands.</span></h1>
     <p class="lede" data-k="lede2">Ms. Junnie does every one herself, upstairs at 64 Lorong Selamat.</p>
     <p class="proof"><a href="#reviews"><b>4.7</b><i class="stars" style="--s:4.7" aria-hidden="true"></i><span data-k="proof">from 17 Google reviews</span></a></p>
-    <h2 class="nexth" data-k="nexth">Next times you can ask for</h2><div class="next" id="next"></div></div>
+    <h2 class="nexth" data-k="nexth">Next times you can ask for</h2><div class="next"></div></div>
   <img class="dphoto" src="img/front-1400.webp" alt="The black Pandora sign above the shop on Lorong Selamat" width="1400" height="1500" loading="lazy">
 </section>
 
 <section class="board" id="facials">
   <div class="bh"><h2 data-k="fh">Six facials, prices up front.</h2><p data-k="fp">These are starting prices. Ms. Junnie gives you the final one after she has looked at your skin, before anything begins.</p></div>
   <div class="menu" id="menu"></div>
-  <figure class="room"><img src="img/bed.webp" alt="Pandora's treatment room: a bed with white sheets, a cream pillow and a magnifier lamp" width="1200" height="1377" loading="lazy"></figure>
+  <aside class="appt"><h3 data-k="ah">By appointment only</h3><p data-k="ap">She sees one person at a time, so book before you come.</p><p class="al" data-k="nexth">Soonest times you can ask for</p><div class="next"></div><a class="btn" href="#book" data-k="ab">See every time</a></aside>
 </section>
 
 <section class="junnie" id="junnie">
-  <canvas class="vine" data-c="#8f0a16" aria-hidden="true"></canvas>
-  <figure><video id="meet" src="clip/back.mp4" poster="img/junnie.webp" muted playsinline preload="none" width="696" height="1248" aria-label="Walking back to Ms. Junnie at her white desk"></video></figure>
+  <figure><video id="meet" src="clip/back.mp4" poster="img/junnie.webp" muted playsinline preload="none" width="696" height="800" aria-label="Walking back to Ms. Junnie at her white desk"></video></figure>
   <div class="jt"><h2 data-k="jh">She looks before she touches.</h2>
   <p class="big" data-k="jp1">You sit down at the white desk first. Ms. Junnie checks your skin, asks what's been bothering you, and tells you which facial makes sense today.</p>
   <p data-k="jp2">Then she does it herself, start to finish. It's one customer at a time up here, so you aren't passed between staff.</p>
@@ -72,10 +71,9 @@
 </section>
 
 <section class="reviews" id="reviews">
-  <img class="fl" src="img/flowers.webp" alt="The red and yellow flowers at the top of Pandora's stairs" width="1000" height="1793" loading="lazy">
-  <h2 data-k="rh">4.7 on Google, from 17 reviews.</h2>
+  <h2 class="sr" data-k="nav3">Reviews</h2>
   <blockquote class="q1"><p lang="en">The service ( wash + clear all the pimples + relieve redness + treatment + mask ) is awesome !</p><footer>極樂魔少, <span data-k="q5">five stars on Google</span></footer></blockquote>
-  <a class="tl" href="https://www.google.com/maps?cid=9126273155880929036" target="_blank" rel="noopener" data-k="rall">Read all of them on Google</a>
+  <div class="score"><b>4.7</b><i class="stars" style="--s:4.7" aria-hidden="true"></i><p data-k="rh">Pandora's rating on Google, from 17 reviews</p><a class="tl" href="https://www.google.com/maps?cid=9126273155880929036" target="_blank" rel="noopener" data-k="rall">Read all of them on Google</a></div>
 </section>
 
 <section class="book" id="book">
@@ -97,20 +95,20 @@
   <svg class="shop" viewBox="0 0 1824 2640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="64 Lorong Selamat: the black Pandora sign, and below it the open doorway to the stairs"><image href="img/door.webp" width="1824" height="2640"/><path class="arr" d="M1035 2490C1005 2430 985 2370 982 2285M918 2352L982 2272 1050 2346"/><text x="1035" y="2592" text-anchor="middle" data-k="door">Stairs in here</text></svg>
   <div class="ft"><h2 data-k="gh">Look for the black sign.</h2>
   <p class="addr"><span id="addr">64, Lorong Selamat, 10400 George Town, Penang</span> <button type="button" class="tl" id="copy" data-k="copy">Copy</button></p>
-  <ol class="way"><li data-k="w1">Same street as the famous char koay teow. Pandora's sign is black with silver letters.</li><li data-k="w2">The business at street level is a different one. Walk in and take the brown stairs with the red wall.</li><li data-k="w3">Slippers off at the bottom step. When you see the painted vine, you're there.</li></ol>
+  <ol class="way"><li data-k="w1">Same street as the famous char koay teow. Pandora's sign is black with silver letters.</li><li data-k="w2">The business at street level is a different one. Walk in and take the brown stairs with the red wall.</li><li data-k="w3">Slippers off at the bottom step, then come up. Ms. Junnie's desk is at the top.</li></ol>
   <p class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pandora+Beauty+%26+Spa+Centre&destination_place_id=ChIJA-7-p73DSjARDEd3CxUJp34" target="_blank" rel="noopener" data-k="gm">Google Maps</a><a class="btn line dk" href="https://waze.com/ul?ll=5.417972,100.3252459&navigate=yes" target="_blank" rel="noopener">Waze</a></p></div>
-  <div class="hrs"><h3 data-k="hh">Opening hours</h3><table id="hrs"></table><p data-k="hn">By appointment. Closed on some public holidays, so check first around festive days.</p>
+  <div class="hrs"><h3 data-k="hh">Appointment hours</h3><table id="hrs"></table><p data-k="hn">By appointment only, so please book before you come. Closed on some public holidays.</p>
   <p class="ph"><a href="tel:+60164030332">016-403 0332</a><br><a href="tel:+6042260589">04-226 0589</a></p></div>
 </section>
 
 <section class="faq"><h2 data-k="qh">Asked at the bottom of the stairs</h2><div id="faq"></div></section>
 </main>
 
-<footer class="foot"><canvas class="vine" data-c="#33343f" aria-hidden="true"></canvas><img src="img/logo.svg" alt="Pandora Beauty & Spa Centre, Your Beauty Expert" width="1400" height="1050" loading="lazy">
-<p><span data-k="ft1">64 Lorong Selamat, George Town. Tuesday to Sunday, 10am to 9pm.</span></p>
+<footer class="foot"><img src="img/logo.svg" alt="Pandora Beauty & Spa Centre, Your Beauty Expert" width="1400" height="1050" loading="lazy">
+<p><span data-k="ft1">64 Lorong Selamat, George Town. By appointment only, Tuesday to Sunday, 10am to 9pm.</span></p>
 <p class="small" data-k="ft2">Concept website by Panthera. Not yet the official site. Shop photos from Google and the shop's own video. Prices and hours to be confirmed by Pandora.</p></footer>
 
 <div class="bar" id="bar"><a class="btn" href="#book" data-k="book">Book a facial</a><button type="button" class="btn line" id="wa" data-k="wa">WhatsApp</button></div>
-<script src="text.js?v=8"></script><script src="script.js?v=8"></script><script src="walk.js?v=8" defer></script><script src="poby.js?v=8" defer></script>
+<script src="text.js?v=10"></script><script src="script.js?v=10"></script><script src="walk.js?v=10" defer></script><script src="poby.js?v=10" defer></script>
 </body>
 </html>

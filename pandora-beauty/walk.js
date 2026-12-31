@@ -1,9 +1,9 @@
 // The walk upstairs, made from the shop's own video. Each stop is a real frame, each step is a real clip.
 (()=>{
 const $=s=>document.querySelector(s),stage=$('#stage'),film=$('#film'),hero=$('#hero'),cap=$('#cap'),jump=$('#jump'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const ORDER=['street','stairs','landing','desk','room','room2'];
-const WIDE={up:1,vine:1,stairs:1,landing:1};                       // filmed sideways; the rest is upright
-const LEG={landing:['up'],desk:['vine','desk'],room:['sofa','room'],room2:['room2']};
+const ORDER=['street','stairs','desk','room','room2'];
+const WIDE={up:1,stairs:1,room:1};                       // wide pictures; the rest is upright
+const LEG={desk:['up','desk'],room:['room'],room2:['room2']};
 let cur='street',trip=0,finish=null;const made={};
 const layer=(k,tag)=>made[tag+k]??=(()=>{const e=document.createElement(tag==='v'?'video':'img');e.className=WIDE[k]?'w':'t';if(tag==='v'){e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`clip/${k}.mp4`}else{e.alt='';e.src=`img/stop-${k}.webp`}film.append(e);return e})();
 const show=e=>{film.append(e);e.offsetWidth;e.classList.add('show');for(const o of film.children)if(o!==e)setTimeout(()=>{if(film.lastChild!==o)o.classList.remove('show')},320)};
