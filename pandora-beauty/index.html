@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://panthera321123.github.io/sites/pandora-beauty/img/share.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#facials" data-k="skip">Skip to the facials</a>
@@ -59,7 +59,7 @@
 <section class="board" id="facials">
   <div class="bh"><h2 data-k="fh">Six facials, prices up front.</h2><p data-k="fp">These are starting prices. Ms. Junnie gives you the final one after she has looked at your skin, before anything begins.</p></div>
   <div class="menu" id="menu"></div>
-  <aside class="appt"><h3 data-k="ah">By appointment only</h3><p data-k="ap">She sees one person at a time, so book before you come.</p><p class="al" data-k="nexth">Soonest times you can ask for</p><div class="next"></div><a class="btn" href="#book" data-k="ab">See every time</a></aside>
+  <aside class="appt"><h3 data-k="ah">By appointment only</h3><p data-k="ap">She sees one person at a time, so book before you come.</p><p class="al" data-k="nexth">Soonest times you can ask for</p><div class="next"></div><a class="btn" href="#book" data-go="1" data-k="ab">See every time</a></aside>
 </section>
 
 <section class="junnie" id="junnie">
@@ -77,18 +77,19 @@
 </section>
 
 <section class="book" id="book">
-  <h2 data-k="bh">Pick a time. Ms. Junnie replies to confirm.</h2>
-  <form id="form" novalidate>
-    <fieldset class="f-t"><legend data-k="b1">Which facial?</legend><div id="fT" class="opts"></div></fieldset>
-    <fieldset class="f-d"><legend data-k="b2">Which day?</legend><div id="fD" class="days"></div></fieldset>
-    <fieldset class="f-h"><legend data-k="b3">What time?</legend><div id="fH" class="hours"></div></fieldset>
-    <div class="f-n"><label for="nm" data-k="b4">Your name</label><input id="nm" name="nm" autocomplete="name" maxlength="40"></div>
-    <div class="f-m"><label for="nt" data-k="b5">Anything she should know? (optional)</label><textarea id="nt" rows="2" maxlength="240"></textarea><p class="hint" data-k="b6">Allergies, recent treatments, or what's bothering you.</p></div>
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn" type="submit"><span data-k="send">Send on WhatsApp</span></button>
+  <h2 data-k="bh">Build your visit. Ms. Junnie replies to confirm.</h2>
+  <form id="form" class="bld" novalidate>
+    <div class="pan" id="pan"><div class="tw" id="tw" aria-hidden="true"><img class="ty" src="img/tray/tray.webp" alt="" width="1046" height="957" loading="lazy"></div>
+      <div class="pk" id="pk" hidden><img src="img/logo.svg" alt="" width="1400" height="1050"><h3 data-k="mh">What Ms. Junnie receives</h3><div class="bub" id="bub"></div><div class="done" id="done" hidden></div><button type="button" class="tl" id="unpk" data-k="chg">Change something</button></div></div>
+    <div class="pick">
+      <div class="tabs" id="tabs" role="group"><button type="button" data-p="0" data-k="t0">Facial</button><button type="button" data-p="1" data-k="t1">Day and time</button><button type="button" data-p="2" data-k="t2">You</button></div>
+      <div class="pg" data-p="0"><fieldset><legend data-k="sk">What bothers your skin?</legend><div class="skin" id="skin"></div></fieldset><fieldset class="f-t"><legend data-k="b1">Which facial?</legend><div id="fT" class="opts"></div></fieldset></div>
+      <div class="pg" data-p="1" hidden><fieldset class="f-d"><legend data-k="b2">Which day?</legend><div id="fD" class="days"></div></fieldset><fieldset class="f-h"><legend data-k="b3">What time?</legend><div id="fH" class="hours"></div></fieldset></div>
+      <div class="pg" data-p="2" hidden><div class="f-n"><label for="nm" data-k="b4">Your name</label><input id="nm" name="nm" autocomplete="name" maxlength="40"></div><div class="f-m"><label for="nt" data-k="b5">Anything she should know? (optional)</label><textarea id="nt" rows="3" maxlength="240"></textarea><p class="hint" data-k="b6">Allergies, recent treatments, or what's bothering you.</p></div></div>
+      <div class="pay"><p class="err" id="err" role="alert"></p><p class="pr" id="pr"></p><button class="btn" type="submit" id="nx"></button></div>
+    </div>
   </form>
-  <aside class="msg"><img class="desk" src="img/desk.webp" alt="" width="1100" height="733" loading="lazy"><h3 data-k="mh">What Ms. Junnie receives</h3><div class="bub" id="bub"></div><div class="done" id="done" hidden></div>
-    <form class="pbc" id="pbask"><img src="img/poby-wave.webp" alt="Poby, Pandora's toy poodle mascot, waving" width="400" height="520" loading="lazy"><div><label for="pbq" data-k="pq">Rather just tell Poby?</label><p data-k="pp">Type it like a message. He sorts out the day and time.</p><div class="row"><input id="pbq" maxlength="200" autocomplete="off" placeholder="Saturday 3pm?"><button class="btn" data-k="pg">Ask</button></div></div></form></aside>
+  <form class="pbc" id="pbask"><img src="img/poby-wave.webp" alt="Poby, Pandora's toy poodle mascot, waving" width="400" height="520" loading="lazy"><div><label for="pbq" data-k="pq">Rather just tell Poby?</label><p data-k="pp">Type it like a message. He sorts out the day and time.</p><div class="row"><input id="pbq" maxlength="200" autocomplete="off" placeholder="Saturday 3pm?"><button class="btn" data-k="pg">Ask</button></div></div></form>
 </section>
 
 <section class="find" id="find">
@@ -109,6 +110,6 @@
 <p class="small" data-k="ft2">Concept website by Panthera. Not yet the official site. Shop photos from Google and the shop's own video. Prices and hours to be confirmed by Pandora.</p></footer>
 
 <div class="bar" id="bar"><a class="btn" href="#book" data-k="book">Book a facial</a><button type="button" class="btn line" id="wa" data-k="wa">WhatsApp</button></div>
-<script src="text.js?v=10"></script><script src="script.js?v=10"></script><script src="walk.js?v=10" defer></script><script src="poby.js?v=10" defer></script>
+<script src="text.js?v=13"></script><script src="script.js?v=13"></script><script src="walk.js?v=13" defer></script><script src="poby.js?v=13" defer></script>
 </body>
 </html>
