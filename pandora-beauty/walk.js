@@ -38,14 +38,18 @@ function view(){const i=Math.min(N.length-2,Math.floor(u)),t=u-i,a=node(i-1),b=n
  const P=[e/as,0,0,0,0,e,0,0,-sx,0,A,-1,0,0,B,0],M=new Float32Array(16);for(let c=0;c<4;c++)for(let w=0;w<4;w++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+w]*V[c*4+k];M[c*4+w]=s}
  return{M,p}}
 
-function size(){if(!gl||stage.hidden)return;const d=Math.min(devicePixelRatio||1,wide()?1.6:2),w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h}W=w;H=h;draw()}
+let q=1,slow=[];
+function size(){if(!gl||stage.hidden)return;const d=Math.min(devicePixelRatio||1,wide()?1.6:2)*q,w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h}W=w;H=h;draw()}
 let raf=0;const kick=()=>{raf||=requestAnimationFrame(loop)};let last=0,trip=null;
 function loop(t){raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;let more=false;
- if(trip){const k=Math.min(1,(t-trip.t0)/trip.ms);u=trip.a+(trip.b-trip.a)*ease(k);if(k<1)more=true;else arrive()}
+ if(trip){slow.push(t-(loop.p||t));loop.p=t;
+  // drop the resolution a little when this device can't keep up
+  if(slow.length===14){const m=slow.slice(4).sort((a,b)=>a-b)[5];slow=[];if(m>21&&q>.55){q*=.8;size()}}
+  const k=Math.min(1,(t-trip.t0)/trip.ms);u=trip.a+(trip.b-trip.a)*ease(k);if(k<1)more=true;else arrive()}
  const k=1-Math.exp(-dt*7);yaw+=(ty-yaw)*k;pit+=(tp-pit)*k;if(Math.abs(ty-yaw)+Math.abs(tp-pit)>.0004)more=true;
  if(u>4.2&&grow<1){grow=Math.min(1,grow+dt/2.4);more=true}
  draw();if(more)kick()}
-function arrive(){const s=trip.to;trip=null;moving=false;cur=s;stage.dataset.stop=s;stage.classList.remove('go');ui();const h=$('#capT');if(s!=='street'){h.tabIndex=-1;h.focus({preventScroll:true})}else $('#go').focus({preventScroll:true})}
+function arrive(){loop.p=0;slow=[];const s=trip.to;trip=null;moving=false;cur=s;stage.dataset.stop=s;stage.classList.remove('go');ui();const h=$('#capT');if(s!=='street'){h.tabIndex=-1;h.focus({preventScroll:true})}else $('#go').focus({preventScroll:true})}
 function go(k){if(moving||k===cur)return;if(!ready){pending=k;stage.classList.add('wait');if(failed)still(k);return}
  moving=true;ty=tp=0;stage.classList.add('go');const a=u,b=stopAt[k],d=Math.abs(b-a);trip={a,b,to:k,t0:performance.now(),ms:calm?1:Math.min(8200,900+d*820)};if(calm){u=b;grow=1}last=performance.now();kick()}
 
@@ -93,6 +97,6 @@ async function load(){
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;failed=true;stage.classList.remove('on')});
  ready=true;size();stage.classList.add('on');stage.classList.remove('wait');new ResizeObserver(size).observe(stage);if(pending){const k=pending;pending=null;go(k)}}
 const start=()=>load().catch(e=>{failed=true;window.PANerr=String(e&&e.message||e);if(pending)still(pending)});
-window.PANwalk={go,set:(k,g=1)=>{u=stopAt[k];grow=g;cur=k;stage.dataset.stop=k;ui();draw()},u:x=>{u=x;draw()},get ready(){return ready}};
+window.PANwalk={get q(){return q},go,set:(k,g=1)=>{u=stopAt[k];grow=g;cur=k;stage.dataset.stop=k;ui();draw()},u:x=>{u=x;draw()},get ready(){return ready}};
 if(document.readyState==='complete')start();else addEventListener('load',start);
 })();

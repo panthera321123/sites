@@ -29,9 +29,9 @@ p{text-wrap:pretty}[hidden]{display:none!important}
 .lang{display:flex}.lang button{background:none;border:0;color:#b9bfcc;min-width:42px;min-height:44px;padding:0 6px}.lang [aria-pressed=true]{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--daff);text-decoration-thickness:3px;text-underline-offset:7px}
 
 /* opening 1 */
-.stage{position:relative;height:calc(100svh - 110px);min-height:600px;max-height:1100px;background:var(--ink);color:#fff;overflow:hidden;touch-action:pan-y}
+.stage{position:relative;margin-top:-1px;height:calc(100svh - 110px);min-height:600px;max-height:1100px;background:var(--ink);color:#fff;overflow:hidden;touch-action:pan-y}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab}.stage.on canvas{opacity:1}.stage canvas:active{cursor:grabbing}
-.poster{position:absolute;inset:0 0 0 auto;width:62%;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.poster{position:absolute;inset:0;overflow:hidden}.poster img{position:absolute;max-width:none;width:62.94%;height:auto;left:37.53%;top:50%;transform:translateY(-36%)}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--ink) 38.4%,#1f2027e8 43%,#1f202700 58%);transition:opacity .9s}
 .stage:not([data-stop=street]) .shade{background:linear-gradient(0deg,#14151aee,#14151a99 26%,#14151a00 52%)}
 .stage.go .shade{opacity:.25}
@@ -112,7 +112,7 @@ input[name=nm],textarea{width:100%;border:0;border-bottom:2px solid var(--ink);b
  html{scroll-padding-top:66px}body{background:var(--ink);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
  .top{min-height:58px;padding-block:6px}.top .btn{display:none}.concept{font-size:.9rem}
  .stage{height:calc(100svh - 58px - 44px - 74px);min-height:560px;max-height:none}
- .poster{width:100%;bottom:auto;height:74%}.poster img{object-position:50% 18%}
+ .poster img{width:107.53%;left:-3.76%;top:6.5%;transform:translateY(-26.2%)}
  .shade{background:linear-gradient(0deg,var(--ink) 38%,#1f2027e6 48%,#1f202700 66%)}
  .hero{top:auto;bottom:18px;transform:none;width:auto;right:var(--pad)}.hero h1{font-size:clamp(2.7rem,12.6vw,3.7rem)}:lang(zh) .hero h1{font-size:clamp(2.3rem,10.4vw,3rem)}.lede{margin:12px 0 4px;font-size:1.16rem}.proof{margin-bottom:12px;gap:0 18px}
  .hero .acts .btn{flex:1 1 0;padding-inline:12px}
@@ -134,5 +134,5 @@ input[name=nm],textarea{width:100%;border:0;border-bottom:2px solid var(--ink);b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01ms!important;animation:none!important}.garden g.f{transform:none}}
 :lang(zh) h1,:lang(zh) h2{word-break:keep-all;overflow-wrap:anywhere}
 
-.stage.flat:not([data-stop=street]) .poster{width:100%;height:100%}.stage.wait #go{opacity:.6}
+.stage.flat:not([data-stop=street]) .poster img{inset:0;width:100%;height:100%;object-fit:cover;transform:none}.stage.wait #go{opacity:.6}
 @media print{.stage,.bar,.concept{display:none}}
