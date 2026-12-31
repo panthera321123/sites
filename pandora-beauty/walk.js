@@ -44,7 +44,7 @@ let raf=0;const kick=()=>{raf||=requestAnimationFrame(loop)};let last=0,trip=nul
 function loop(t){raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;let more=false;
  if(trip){slow.push(t-(loop.p||t));loop.p=t;
   // drop the resolution a little when this device can't keep up
-  if(slow.length===14){const m=slow.slice(4).sort((a,b)=>a-b)[5];slow=[];if(m>21&&q>.55){q*=.8;size()}}
+  if(slow.length===14){const m=slow.slice(4).sort((a,b)=>a-b)[5];slow=[];if(m>21&&m<90&&q>.55){q*=.8;size()}}
   const k=Math.min(1,(t-trip.t0)/trip.ms);u=trip.a+(trip.b-trip.a)*ease(k);if(k<1)more=true;else arrive()}
  const k=1-Math.exp(-dt*7);yaw+=(ty-yaw)*k;pit+=(tp-pit)*k;if(Math.abs(ty-yaw)+Math.abs(tp-pit)>.0004)more=true;
  if(u>4.2&&grow<1){grow=Math.min(1,grow+dt/2.4);more=true}
