@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rozana's Batik, Lebuh Acheh | paint one yourself</title>
+<meta name="description" content="Hand-drawn batik classes with Rozana at 81B Lebuh Acheh, George Town. Concept site by Panthera.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d2a55">
+<meta property="og:title" content="Rozana's Batik"><meta property="og:description" content="Tap a dye. Tap the cloth. Then come and do the real one on Lebuh Acheh."><meta property="og:image" content="https://panthera321123.github.io/sites/rozanas-batik/img/og.jpg">
+<link rel="preload" as="image" href="img/table.webp"><link rel="preload" as="font" type="font/woff2" href="f/h.woff2" crossorigin>
+<style>
+@font-face{font-family:H;src:url(f/h.woff2) format("woff2");font-display:swap}
+@font-face{font-family:B;src:url(f/b.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#1d2a55;--deep:#141d3e;--cloth:#f3eeec;--sign:#c6491a;--leaf:#8b5a33}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:400 17px/1.55 B,system-ui,sans-serif;color:var(--ink);background:var(--cloth);-webkit-text-size-adjust:100%}
+h1,h2{font:400 1em/1.02 H,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+.cb{display:flex;gap:10px;align-items:center;justify-content:center;background:#0c1230;color:#c9cfe6;font-size:12.5px;line-height:1.3;padding:6px 14px;text-align:center}.cb button{border:1px solid #66709c;background:none;border-radius:4px;min-width:30px;padding:3px 7px;color:#fff}.cb button[aria-pressed=true]{background:#fff;color:#0c1230}.pic .cb{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;background:var(--sign);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:3px 16px 5px 14px/14px 4px 16px 5px}.btn:hover{background:#a93a10}
+
+/* opening A: the table */
+.hero{background:var(--ink);color:#fff;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0}.top b{font:400 22px/1 H}.lang{display:flex;border:1px solid #ffffff55;border-radius:4px;overflow:hidden}.lang button{background:none;border:0;padding:0 12px;min-height:44px;color:#fff;font-weight:600;font-size:14px}.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.say{padding:16px 20px 14px}.say h1{font-size:clamp(46px,14vw,58px)}.say p{margin-top:10px;font-size:16.5px;line-height:1.42;max-width:36ch;color:#e4e7f3}
+.table{position:relative;overflow:hidden;height:94vw;container-type:size;background:#6b4a31}
+.stage{position:absolute;width:149cqw;aspect-ratio:1207/949;left:-29.4cqw;bottom:-1cqw}.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage canvas{mix-blend-mode:multiply;cursor:crosshair;touch-action:manipulation}
+.dyes{display:flex;justify-content:space-between;gap:2px;padding:10px 14px 4px}.dyes button{background:none;border:0;padding:0;width:48px;height:52px;display:grid;place-items:center}.dyes i{width:46px;height:46px;border-radius:50%;background:url(img/cups.webp) 0 0/700% 100%;transition:transform .2s;box-shadow:0 3px 8px #0007}.dyes button[aria-pressed=true] i{transform:translateY(-6px) scale(1.12);box-shadow:0 0 0 3px #fff,0 9px 14px #0009}
+.acts{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:6px 20px 20px}.acts .t{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;font-size:15px}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(400px,36%) 1fr;grid-template-rows:auto 1fr auto auto;min-height:min(calc(100svh - 32px),980px)}.top{grid-column:1;padding:26px 40px 0}.top b{font-size:26px}.say{grid-column:1;align-self:center;padding:20px 40px}.say h1{font-size:clamp(64px,6.6vw,118px)}.say p{font-size:19px;margin-top:22px}.table{grid-column:2;grid-row:1/5;height:auto}.stage{width:max(100cqw,127.2cqh);left:auto;right:0;bottom:0}.dyes{grid-column:1;justify-content:flex-start;gap:12px;padding:0 36px}.dyes i{width:54px;height:54px}.dyes button{width:58px;height:66px}.acts{grid-column:1;padding:16px 40px 40px;justify-content:flex-start;flex-wrap:wrap}}
+/* opening B: the peacock */
+.heroB{display:none;position:relative;color:#fff;background:#1a1420;min-height:calc(100svh - 32px);overflow:hidden}.heroB>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}.heroB:after{content:"";position:absolute;inset:0;background:linear-gradient(#120d1acc,#120d1a00 42%,#120d1a00 62%,#120d1ad9)}.heroB>*{z-index:1}.heroB .in{position:relative;display:flex;flex-direction:column;min-height:inherit}.heroB .say{margin-top:6px}.heroB .acts{margin-top:auto}
+[data-v=b] .hero{display:none}[data-v=b] .heroB{display:block}
+
+/* quote + two cloths */
+.home{padding:88px 20px 40px;display:grid;gap:30px;max-width:1240px;margin:auto}.home blockquote{font:400 clamp(28px,8vw,54px)/1.14 H;letter-spacing:-.01em}.home cite{display:block;font:400 15.5px/1.5 B;margin-top:18px;letter-spacing:0}
+.cloths{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cloths figure+figure{margin-top:64px}.cloths img{width:100%;aspect-ratio:3/4;object-fit:cover}.cloths figcaption,.cred{font-size:13.5px;line-height:1.4;margin-top:8px;color:#5b6383}
+@media(min-width:900px){.home{grid-template-columns:5fr 6fr;gap:80px;padding:150px 40px 120px;align-items:center}.cloths{gap:24px}}
+
+/* the hour */
+.hour{background:var(--deep);color:#fff;padding:76px 20px 84px;position:relative}.hour>div{max-width:1160px;margin:auto}.hour h2{font-size:clamp(40px,11vw,84px);max-width:10ch}.hour ol{list-style:none;padding:0;margin-top:44px}.hour li{position:relative;padding:0 0 34px 56px;font-size:18px;color:#d5daee}.hour li strong{display:block;font:400 27px/1.15 H;color:#fff;margin-bottom:6px}.hour svg{position:absolute;left:0;top:0;width:34px;height:100%;overflow:visible}.hour path{fill:none;stroke:#c9a860;stroke-width:5;stroke-linecap:round}
+.hour .wrap{position:relative}.small{font-size:14.5px;color:#a9b2d4;margin-top:8px;max-width:60ch}
+@media(min-width:900px){.hour{padding:130px 40px}.hour .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px}.hour ol{margin-top:0}}
+
+/* rozana */
+.her{display:grid;background:#e9e2e0}.her img{width:100%;height:78vw;object-fit:cover}.her div{padding:44px 20px 64px}.her h2{font-size:clamp(38px,10vw,70px)}.her p{margin-top:18px;max-width:46ch;font-size:18px}
+@media(min-width:900px){.her{grid-template-columns:7fr 5fr;align-items:stretch}.her img{height:100%;min-height:640px}.her div{align-self:center;padding:60px 60px}}
+
+/* stool form */
+.stool{padding:84px 20px;max-width:760px;margin:auto}.stool h2{font-size:clamp(42px,12vw,76px)}.stool>p{margin:14px 0 30px;max-width:50ch}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}legend,.lb{font-weight:700;padding:0;margin-bottom:10px;display:block}.chips{display:flex;gap:8px;flex-wrap:wrap}.days{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:thin}.chips button{flex:none;min-height:48px;padding:6px 15px;border:1.5px solid #9aa2c0;background:#fff;border-radius:3px 10px 4px 9px;font-weight:600;line-height:1.2}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9cbd8;padding:10px 0;max-width:420px}.step span:first-child{font-weight:600}.step div{display:flex;align-items:center;gap:14px}.step button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:22px;line-height:1}.step output{min-width:1.4em;text-align:center;font:400 24px H}
+input[type=text]{width:100%;max-width:420px;min-height:52px;font:inherit;border:1.5px solid #9aa2c0;border-radius:3px;padding:8px 14px;background:#fff;color:var(--ink)}
+.msg{background:#dff3d6;color:#17301a;padding:16px 18px;border-radius:4px 16px 16px 16px;white-space:pre-line;margin:0 0 18px;max-width:520px;font-size:16px;overflow-wrap:anywhere}.note{font-size:15px;color:#4d5678;margin-top:14px;max-width:50ch}
+
+/* find */
+.find{display:grid;background:#fff}.find>img{width:100%;height:72vw;object-fit:cover}.find .tx{padding:44px 20px}.find h2{font-size:clamp(36px,10vw,64px)}.find dl{margin:22px 0 26px;display:grid;gap:14px}.find dt{font-weight:700}.find dd{margin:0}.find iframe{border:0;width:100%;height:360px;filter:saturate(.75);display:block}.find .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+@media(min-width:900px){.find{grid-template-columns:1fr 1fr}.find>img{height:100%;max-height:820px}.find .tx{padding:80px 60px}.find iframe{grid-column:1/3;height:420px}}
+footer{background:var(--deep);color:#b7bfdd;padding:40px 20px 120px;font-size:14.5px}footer div{max-width:760px;margin:auto;display:grid;gap:12px}
+.go{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;opacity:0;pointer-events:none;transform:translateY(20px);transition:.25s;box-shadow:0 10px 26px #0006}.go.on{opacity:1;pointer-events:auto;transform:none}@media(min-width:900px){.go{left:auto;right:30px;bottom:30px}footer{padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="cb"><span data-i="cb">Concept by Panthera. Not the shop's official site. Opening</span><button data-v="a">A</button><button data-v="b">B</button></div>
+<header class="hero">
+ <div class="top"><b>Rozana's Batik</b><div class="lang"><button data-l="en">EN</button><button data-l="bm">BM</button></div></div>
+ <div class="say"><h1 data-i="h1">Go on, paint it.</h1><p data-i="sub">A real canvas on Rozana's table. The gold lines are wax, so the dye stays where you put it. Pick a colour, tap the cloth.</p></div>
+ <div class="table"><div class="stage"><img src="img/table.webp" width="1207" height="949" alt="A batik canvas with a swan and lotus drawn in gold wax, on the workshop table with palettes and water cups" fetchpriority="high"><canvas id="cv" width="1207" height="949" role="img" aria-label="Painting area. Tap a shape to colour it."></canvas></div></div>
+ <div class="dyes" role="group" aria-label="Dyes"></div>
+ <div class="acts"><a class="btn" href="#stool" data-i="cta">Paint a real one</a><button class="t" id="fin" data-i="fin">Finish it for me</button><button class="t" id="wash" data-i="wash">Wash</button></div>
+</header>
+<header class="heroB"><img src="img/peacock.webp" alt="A peacock batik painted at Rozana's table" loading="lazy"><div class="in"><div class="top"><b>Rozana's Batik</b><div class="lang"><button data-l="en">EN</button><button data-l="bm">BM</button></div></div>
+ <div class="say"><h1 data-i="h1b">Somebody like you painted this.</h1></div><div class="acts"><a class="btn" href="#stool" data-i="cta2">Keep me a stool</a></div></div></header>
+<main>
+<section class="home"><blockquote><span data-i="q1">“Such a wonderful way to spend an hour here in Penang! If I lived here, I'd be coming for date nights with my boyfriend and the girls too.”</span><cite><span data-i="q1c">Chloë Lai, Google review. The shop has 4.8 stars from 66 reviews (read 1 Jan 2027).</span></cite></blockquote>
+ <div class="cloths"><figure><img src="img/peacock.webp" alt="Peacock batik with blue and orange waves, still wet on the table" loading="lazy"><figcaption data-i="c1">Painted by a visitor. Photo: Sue L, 2020</figcaption></figure><figure><img src="img/flower.webp" alt="Orange and purple hibiscus batik beside small cups of dye" loading="lazy"><figcaption data-i="c2">Same table, different hands. Photo: Harriet Russell, 2024</figcaption></figure></div></section>
+<section class="hour"><div class="wrap"><h2 data-i="h2">What happens at the table</h2><div style="position:relative"><svg preserveAspectRatio="none" viewBox="0 0 34 400" aria-hidden="true"><path d="M17 8C2 40 32 62 17 98S3 150 17 186s15 52 0 88-14 60 2 116"/></svg><ol>
+ <li><strong data-i="s1">Pick a drawing</strong><span data-i="s1t">The designs are already drawn, so nobody needs to know how to draw.</span></li>
+ <li><strong data-i="s2">Rozana shows you how</strong><span data-i="s2t">Simple instructions, a brush, and a few cups of dye.</span></li>
+ <li><strong data-i="s3">You paint</strong><span data-i="s3t">Your colours, your pace. Put a second dye on a wet petal and it blends, like it does on this page.</span></li>
+ <li><strong data-i="s4">It goes home with you</strong><span data-i="s4t">“Rozana is charming, knowledgeable and ready to help you make the best souvenir.” Chloë again.</span></li></ol>
+ <p class="small" data-i="sm">The board on the door says 1 hour or 2 hour class, 12 to 6 pm, Monday to Saturday. Price and drying time: ask Rozana.</p></div></div></section>
+<section class="her"><img src="img/brushes.webp" alt="A wooden box of dye jars with a tin full of brushes" loading="lazy"><div><h2 data-i="h3">She draws her batik by hand.</h2><p data-i="b1">Rozana Mohamed was born in Johor and studied fine art at UiTM. Her shop on Lebuh Acheh is part gallery, part classroom.</p><p data-i="b2">There are clothes and bags to take home, and paint on the table if you would rather make your own.</p><p class="cred" data-i="b3">From her BASKL interview. Photo: Jumie TV, 2017</p></div></section>
+<section class="stool" id="stool"><h2 data-i="h4">Keep me a stool</h2><p data-i="f0">Choose a day and your message to Rozana writes itself. She replies on WhatsApp to say yes.</p>
+ <fieldset><legend data-i="f1">How long?</legend><div class="chips" id="len"></div></fieldset>
+ <fieldset><legend data-i="f2">Which day?</legend><div class="chips days" id="day"></div></fieldset>
+ <fieldset><legend data-i="f3">What time?</legend><div class="chips" id="time"></div></fieldset>
+ <fieldset><legend data-i="f4">Who is painting?</legend><div class="step"><span data-i="ad">Adults</span><div><button data-s="a-" aria-label="Fewer adults">−</button><output id="oa">2</output><button data-s="a+" aria-label="More adults">+</button></div></div><div class="step"><span data-i="ch">Children</span><div><button data-s="c-" aria-label="Fewer children">−</button><output id="oc">0</output><button data-s="c+" aria-label="More children">+</button></div></div></fieldset>
+ <label class="lb" for="nm" data-i="f5">Your name</label><input id="nm" type="text" autocomplete="given-name" maxlength="40"><div style="height:28px"></div>
+ <p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="send" target="_blank" rel="noopener" data-i="snd">Send to Rozana on WhatsApp</a><p class="note" data-i="f6">This is a request. Your stool is kept once Rozana says yes.</p></section>
+<section class="find"><img src="img/front.webp" alt="Rozana's shopfront on Lebuh Acheh with plants outside and a wooden sign" loading="lazy"><div class="tx"><h2 data-i="h5">Look for the plants.</h2><dl><div><dt id="open"></dt><dd data-i="hr">Monday to Saturday, 11:30 am to 6 pm. Closed Sunday.</dd></div><div><dt data-i="ad1">81B, Lebuh Acheh</dt><dd>10200 George Town, Penang</dd></div><div><dt>WhatsApp</dt><dd>017-502 2496</dd></div></dl><div class="row"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Rozanas+Batik+81B+Lebuh+Acheh+George+Town" target="_blank" rel="noopener" data-i="dir">Walk me there</a></div><p class="cred" data-i="c3">Photo: KH Wong, 2020</p></div><iframe title="Map to Rozana's Batik" data-src="https://www.google.com/maps?q=Rozanas+Batik,+81B+Lebuh+Acheh,+George+Town&z=17&output=embed" loading="lazy"></iframe></section>
+</main>
+<footer><div><p data-i="ft">This is a design concept made by Panthera for Rozana's Batik. It is not the shop's official website and the shop has not approved it yet. Photos belong to the people named beside them and come from the shop's Google listing. Hours, rating and reviews were read on Google on 1 January 2027.</p></div></footer>
+<a class="btn go" href="#stool" data-i="cta2">Keep me a stool</a>
+<script>
+const BM={cb:"Konsep oleh Panthera. Bukan laman rasmi kedai. Pembukaan",h1:"Cubalah, warnakan.",sub:"Kanvas sebenar di meja Rozana. Garis emas itu lilin, jadi warna tak meleleh keluar. Pilih warna, sentuh kain.",cta:"Lukis yang sebenar",fin:"Siapkan untuk saya",wash:"Basuh",h1b:"Orang macam anda yang lukis ini.",cta2:"Simpan kerusi untuk saya",q1c:"Chloë Lai, ulasan Google. Kedai ini ada 4.8 bintang daripada 66 ulasan (dibaca 1 Jan 2027).",c1:"Dilukis oleh pengunjung. Foto: Sue L, 2020",c2:"Meja sama, tangan lain. Foto: Harriet Russell, 2024",h2:"Apa yang berlaku di meja",s1:"Pilih lukisan",s1t:"Corak sudah siap dilukis, jadi tak perlu pandai melukis.",s2:"Rozana tunjukkan caranya",s2t:"Arahan mudah, sebatang berus, dan beberapa cawan warna.",s3:"Anda mewarna",s3t:"Ikut warna dan rentak sendiri. Letak warna kedua pada kelopak yang basah dan ia bercampur, macam di laman ini.",s4:"Bawa balik ke rumah",s4t:"“Rozana is charming, knowledgeable and ready to help you make the best souvenir.” Kata Chloë lagi.",sm:"Papan di pintu kedai: kelas 1 jam atau 2 jam, 12 hingga 6 petang, Isnin hingga Sabtu. Harga dan masa kering: tanya Rozana.",h3:"Batiknya dilukis dengan tangan.",b1:"Rozana Mohamed lahir di Johor dan belajar seni halus di UiTM. Kedainya di Lebuh Acheh separuh galeri, separuh kelas.",b2:"Ada baju dan beg untuk dibawa balik, dan warna di atas meja kalau anda nak buat sendiri.",b3:"Daripada temu bual BASKL. Foto: Jumie TV, 2017",h4:"Simpan kerusi untuk saya",f0:"Pilih hari dan mesej kepada Rozana terus siap. Beliau balas di WhatsApp untuk sahkan.",f1:"Berapa lama?",f2:"Hari apa?",f3:"Pukul berapa?",f4:"Siapa yang melukis?",ad:"Dewasa",ch:"Kanak-kanak",f5:"Nama anda",snd:"Hantar kepada Rozana di WhatsApp",f6:"Ini permintaan sahaja. Kerusi disimpan selepas Rozana kata ya.",h5:"Cari kedai yang banyak pokok.",hr:"Isnin hingga Sabtu, 11:30 pagi hingga 6 petang. Tutup Ahad.",dir:"Tunjuk jalan",c3:"Foto: KH Wong, 2020",ft:"Ini konsep reka bentuk oleh Panthera untuk Rozana's Batik. Ia bukan laman rasmi kedai dan belum diluluskan oleh kedai. Foto milik orang yang dinamakan, diambil daripada senarai Google kedai. Waktu, rating dan ulasan dibaca di Google pada 1 Januari 2027."};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let LANG='en';const EN={};
+function setLang(l){LANG=l;document.documentElement.lang=l=='bm'?'ms':'en';
+$$('[data-i]').forEach(e=>{const k=e.dataset.i;if(!(k in EN))EN[k]=e.innerHTML;e.innerHTML=l=='bm'&&BM[k]!==undefined?BM[k]:EN[k]});
+$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('pl',l)}catch(e){}document.dispatchEvent(new Event('lang'))}
+const T=(en,bm)=>LANG=='bm'?bm:en,Q=new URLSearchParams(location.search),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const my=()=>new Date(Date.now()+288e5);
+const DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bm:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']},MN={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
+const fd=d=>DN[LANG][d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[LANG][d.getUTCMonth()],iso=d=>d.toISOString().slice(0,10);
+const p12=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
+function openLine(o,c,closed){const n=my(),m=n.getUTCHours()*60+n.getUTCMinutes(),d=n.getUTCDay();
+if(d!=closed&&m>=o&&m<c)return T('Open now, until '+p12(c),'Buka sekarang, sehingga '+p12(c));
+let t=new Date(+n),k=0;if(m>=o||d==closed){do{t=new Date(+t+864e5);k++}while(t.getUTCDay()==closed)}
+return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o),'Tutup sekarang. Buka '+(k==0?'hari ini':k==1?'esok':fd(t))+' '+p12(o))}
+const wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+function start(){if(Q.has('pic'))document.body.classList.add('pic');const v=Q.get('v')=='2'?'b':'a';document.body.dataset.v=v;
+$$('button[data-v]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v==v);b.onclick=()=>{document.body.dataset.v=b.dataset.v;$$('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));scrollTo(0,0);document.dispatchEvent(new Event('opening'))}});
+$$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('pl')}catch(e){}setLang(l=='bm'?'bm':'en');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});$$('iframe[data-src]').forEach(f=>io.observe(f))}
+
+/* ---- the cloth ---- */
+const DYE=[['Pink','Merah jambu',216,30,96],['Red','Merah',203,44,14],['Orange','Oren',228,112,20],['Yellow','Kuning',246,184,36],['Green','Hijau',72,128,52],['Blue','Biru',10,122,190],['Purple','Ungu',104,52,138]];
+const box=$('.dyes');let dye=5;DYE.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i style="background-position:'+(i/6*100)+'% 0"></i>';b.onclick=()=>{dye=i;box.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j==i))};b.setAttribute('aria-pressed',i==dye);box.append(b)});
+const nameDyes=()=>box.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',LANG=='bm'?DYE[i][1]:DYE[i][0]));
+const cv=$('#cv'),W=1207,H=949,cx=cv.getContext('2d',{willReadFrequently:true});let map,edge,out,pix,painted=new Set(),jobs=[],raf=0,touched=false;
+const nz=(()=>{const n=new Float32Array(64*64);for(let i=0;i<4096;i++)n[i]=Math.random();return(x,y)=>{x/=26;y/=26;const a=x|0,b=y|0,u=x-a,v=y-b,g=(p,q)=>n[(p&63)+(q&63)*64];return (g(a,b)*(1-u)+g(a+1,b)*u)*(1-v)+(g(a,b+1)*(1-u)+g(a+1,b+1)*u)*v}})();
+const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;map=new Uint8Array(W*H);for(let i=0;i<W*H;i++)map[i]=d[i*4];
+ edge=new Uint8Array(W*H).fill(20);let q=[];for(let i=W;i<W*H-W;i++)if(map[i]&&(map[i-1]!=map[i]||map[i+1]!=map[i]||map[i-W]!=map[i]||map[i+W]!=map[i])){edge[i]=0;q.push(i)}for(let s=1;s<20&&q.length;s++){const nx=[];for(const i of q)for(const j of[i-1,i+1,i-W,i+W])if(map[j]==map[i]&&edge[j]>s){edge[j]=s;nx.push(j)}q=nx}
+ out=cx.createImageData(W,H);pix=new Uint32Array(out.data.buffer);pix.fill(0xffffffff);intro()};im.src='img/map.png';
+function paint(x,y,d,fast){if(!map)return;let id=map[y*W+x];if(!id){out:for(let r=2;r<16;r++)for(let a=0;a<12;a++){const X=Math.round(x+Math.cos(a/2)*r),Y=Math.round(y+Math.sin(a/2)*r);if(X>=0&&Y>=0&&X<W&&Y<H&&map[Y*W+X]){x=X;y=Y;id=map[Y*W+X];break out}}}if(!id)return;
+ const s=y*W+x,seen=new Uint8Array(W*H),ord=[s];seen[s]=1;for(let h=0;h<ord.length;h++){const i=ord[h];for(const j of h&1?[i-1,i+W,i+1,i-W]:[i+W,i+1,i-W,i-1])if(!seen[j]&&map[j]==id){seen[j]=1;ord.push(j)}}
+ const wet=painted.has(id);let far=0;if(wet)for(const i of ord){const r=Math.hypot(i%W-x,(i/W|0)-y);if(r>far)far=r}painted.add(id);
+ jobs.push({ord,p:0,x,y,c:DYE[d],wet,far:far*.8,sp:fast?1e9:Math.max(60,ord.length/34)});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){const o=out.data;jobs=jobs.filter(j=>{const e=Math.min(j.ord.length,j.p+j.sp|0);j.sp*=1.03;for(;j.p<e;j.p++){const i=j.ord[j.p],X=i%W,Y=i/W|0,k=i*4,n=nz(X,Y)*.65+nz(X*3,Y*3)*.35;let a=.66+.3*n+.3*Math.exp(-edge[i]/4.5);if(a>1)a=1;
+ let m=1;if(j.wet){const r=Math.hypot(X-j.x,Y-j.y)/j.far+(n-.5)*.35;m=r<.25?1:r>1?0:1-(r-.25)/.75;m=m*m*(3-2*m)}for(let t=0;t<3;t++){const v=255-(255-j.c[t+2])*a;o[k+t]=o[k+t]*(1-m)+v*m}}return j.p<j.ord.length});cx.putImageData(out,0,0);raf=jobs.length?requestAnimationFrame(tick):0}
+cv.addEventListener('click',e=>{touched=true;const r=cv.getBoundingClientRect();paint((e.clientX-r.left)/r.width*W|0,(e.clientY-r.top)/r.height*H|0,dye,CALM);draft()});
+const seedOf=id=>{let best=-1,b=-1;for(let i=0;i<W*H;i++)if(map[i]==id&&edge[i]>b){b=edge[i];best=i}return best};
+const START=[[590,705,0],[448,687,0],[620,640,3],[675,655,3],[508,790,1],[670,718,2],[560,765,4],[325,505,5],[372,560,6],[770,655,0]];
+function intro(){const go=()=>START.forEach((s,i)=>{const f=()=>{if(!touched||i<5)paint(s[0]-0,s[1],s[2],CALM||Q.has('pic'))};CALM||Q.has('pic')?f():setTimeout(f,500+i*260)});go()}
+$('#fin').onclick=()=>{touched=true;const pal=[[0,1,2],[5,6,4],[3,2,0]][Math.random()*3|0];let t=0;for(let id=1;id<=70;id++)if(!painted.has(id)){const s=seedOf(id);if(s<0)continue;const d=id==1?[5,4,6][Math.random()*3|0]:id==11?3:[...pal,4,5][Math.random()*5|0];CALM?paint(s%W,s/W|0,d,1):setTimeout(()=>paint(s%W,s/W|0,d),t+=28)}draft()};
+$('#wash').onclick=()=>{touched=true;jobs=[];painted.clear();pix&&pix.fill(0xffffffff);cx.putImageData(out,0,0);draft()};
+/* ---- the stool ---- */
+const st={len:1,day:null,time:null,a:2,c:0};
+function chips(el,items,key){el.innerHTML='';items.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',st[key]===v);b.onclick=()=>{st[key]=v;if(key=='len'&&st.time>1080-v*60)st.time=null;form()};el.append(b)})}
+function days(){const r=[];let d=my();const m=d.getUTCHours()*60+d.getUTCMinutes();if(m>1080-60*st.len)d=new Date(+d+864e5);while(r.length<12){if(d.getUTCDay())r.push(d);d=new Date(+d+864e5)}return r}
+function form(){chips($('#len'),[[1,T('1 hour','1 jam')],[2,T('2 hours','2 jam')]],'len');const D=days();if(!D.some(d=>iso(d)==st.day))st.day=iso(D[0]);chips($('#day'),D.map(d=>[iso(d),fd(d)]),'day');
+ const n=my(),now=iso(n)==st.day?n.getUTCHours()*60+n.getUTCMinutes():0,t=[];for(let m=720;m<=1080-st.len*60;m+=60)if(m>now)t.push([m,p12(m)]);if(!t.some(x=>x[0]==st.time))st.time=t[0]&&t[0][0];chips($('#time'),t,'time');$('#oa').textContent=st.a;$('#oc').textContent=st.c;draft()}
+function draft(){if(!st.day)return;const d=new Date(st.day+'T00:00:00Z'),nm=$('#nm').value.trim();const who=LANG=='bm'?st.a+' dewasa'+(st.c?', '+st.c+' kanak-kanak':''):st.a+(st.a==1?' adult':' adults')+(st.c?', '+st.c+(st.c==1?' child':' children'):'');
+ const t=T(`Hi Rozana! ${nm?nm+' here. ':''}Can we come and paint?\n\n${st.len} hour class\n${fd(d)}, ${p12(st.time)}\n${who}\n\nIs there space?`,`Hi Rozana! ${nm?'Saya '+nm+'. ':''}Boleh kami datang melukis?\n\nKelas ${st.len} jam\n${fd(d)}, ${p12(st.time)}\n${who}\n\nAda tempat?`);$('#msg').textContent=t;$('#send').href=wa('60175022496',t)}
+$$('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s[0],v=b.dataset.s[1]=='+'?1:-1;st[k]=Math.max(k=='a'?1:0,Math.min(20,st[k]+v));form()});$('#nm').oninput=draft;
+document.addEventListener('lang',()=>{nameDyes();form();$('#open').textContent=openLine(690,1080,0)});
+new IntersectionObserver(e=>{$('.go').classList.toggle('on',!e[0].isIntersecting&&!vis)}).observe($('.hero'));let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;$('.go').classList.toggle('on',!vis&&scrollY>500)}).observe($('#stool'));
+start();
+</script></body></html>
