@@ -16,7 +16,7 @@ h1,h2{font-weight:850;font-stretch:118%;line-height:.98;letter-spacing:-.035em;t
 
 .hero{position:relative;height:calc(100svh - 32px);min-height:600px;max-height:1000px;color:#fff;background:#000;overflow:hidden}.pic .hero{height:100svh;max-height:none}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 100%}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#000b,#0000 34%,#0000 60%,#000d 86%)}
 .hero h1{position:static}.hero h1 span{position:absolute;z-index:2;left:18px;right:18px}.hero .a{top:66px;font-size:clamp(38px,11vw,58px)}.hero .z{bottom:134px;font-size:clamp(54px,15.6vw,84px)}.hero .go{position:absolute;z-index:2;left:18px;right:18px;bottom:22px}.hero .go p{font-size:14px;margin-bottom:12px;line-height:1.35}
-@media(min-width:900px){.hero img{object-position:50% 78%}.hero h1 .a{font-size:6.6vw;max-width:8em;left:50px;top:110px}.hero h1 .z{font-size:10.5vw;left:50px;bottom:40px}.hero .go{left:auto;right:50px;width:340px;bottom:50px}.bar{padding:22px 40px 22px 50px}.bar b{font-size:24px}}
+@media(min-width:900px){.hero img{object-position:50% 78%}.hero h1 .a{font-size:5.5vw;max-width:8em;left:50px;top:110px}.hero h1 .z{font-size:10.5vw;left:50px;bottom:40px}.hero .go{left:auto;right:50px;width:340px;bottom:50px}.bar{padding:22px 40px 22px 50px}.bar b{font-size:24px}}
 [data-v=b] .hero{display:none}[data-v=b] .rack{padding-top:86px}
 
 /* helmets */
@@ -67,6 +67,7 @@ const DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bm:['Ahd','Isn','Sel','
 const fd=d=>DN[LANG][d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[LANG][d.getUTCMonth()],iso=d=>d.toISOString().slice(0,10);
 const p12=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
 function openLine(o,c,closed){const n=my(),m=n.getUTCHours()*60+n.getUTCMinutes(),d=n.getUTCDay();
+if(['2027-01-01','2027-02-06','2027-02-07','2027-02-08'].includes(iso(n)))return T('Public holiday today. Ask if the shop is open.','Hari ini cuti umum. Tanya dulu sama ada kedai buka.');
 if(d!=closed&&m>=o&&m<c)return T('Open now, until '+p12(c),'Buka sekarang, sehingga '+p12(c));
 let t=new Date(+n),k=0;if(m>=o||d==closed){do{t=new Date(+t+864e5);k++}while(t.getUTCDay()==closed)}
 return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o),'Tutup sekarang. Buka '+(k==0?'hari ini':k==1?'esok':fd(t))+' '+p12(o))}
@@ -77,7 +78,7 @@ $$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang'
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});$$('iframe[data-src]').forEach(f=>io.observe(f))}
 
 /* helmets */
-const HX={7:[1293,113],16:[1481,89],15:[1677,69],18:[1313,294],17:[1480,297],2:[1653,318],4:[1346,422],19:[1484,441],10:[1648,449],5:[1346,519],6:[1488,521],11:[1649,550],23:[1345,606],26:[1453,610],27:[1548,612],9:[1666,617],21:[1343,663],25:[1453,668],22:[1350,711],24:[1455,712],8:[1679,720]},sel=new Set();
+const HX={7:[1293,113],16:[1481,89],15:[1677,69],18:[1313,294],17:[1480,297],2:[1653,318],4:[1346,422],19:[1484,441],10:[1648,449],5:[1346,519],6:[1488,521],11:[1649,550],23:[1345,606],26:[1453,610],27:[1548,612],9:[1666,617],21:[1343,663],25:[1453,668],1:[1554,709],22:[1350,711],24:[1455,712],8:[1679,720]},sel=new Set();
 const hs=$('#hs');Object.entries(HX).sort((a,b)=>a[1][1]-b[1][1]||a[1][0]-b[1][0]).forEach(([n,[a,b]])=>{const x=((a-1000)/.7886-322)/624*100,y=b/.7886/862*100,sm=b>590,e=document.createElement('button');e.type='button';e.dataset.h=n;e.className=sm?'s':'';e.style.cssText='left:'+x+'%;top:'+y+'%;width:'+(sm?16:24)+'%;height:'+(sm?6.4:b>400?10.5:15)+'%';e.innerHTML='<i>'+n+'</i>';e.setAttribute('aria-pressed',false);e.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);e.setAttribute('aria-pressed',sel.has(n));form()};hs.append(e)});
 /* island */
 const P=(la,lo)=>[(lo-100.165)*2000,(5.49-la)*2000],pth=a=>a.map((p,i)=>(i?'L':'M')+P(...p).map(v=>v.toFixed(1)).join(' ')).join('');
@@ -91,7 +92,7 @@ let cur=-1,prog=0;function ride(){const s=$('#loop'),r=s.getBoundingClientRect()
 function sign(){if(cur<0)return;$('#sn').textContent=T(ST[cur][0],ST[cur][1]);$('#sp').textContent=T(ST[cur][4],ST[cur][5])}
 let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;ride()})}},{passive:true});addEventListener('resize',ride);
 /* bikes */
-const BK=[['red','Yamaha Ego Avantiz','Yamaha Ego Avantiz','劉小慈, Feb 2026'],['tree','Honda with a top box','Honda dengan kotak','shaba wang, Feb 2026'],['blue','Honda automatic scooter','Skuter automatik Honda','Kien Boon TAN, Nov 2026'],['park','Bigger scooters, two up','Skuter besar, berdua','yu mingfeng, Dec 2026']],AS=[['Price','Harga'],['Deposit','Deposit'],['Which licence I need','Lesen yang diperlukan'],['Top box','Kotak belakang'],['Phone holder','Pemegang telefon']],st={f:null,t:1,n:1,b:null,a:new Set([0,2])};
+const BK=[['red','Yamaha Ego Avantiz','Yamaha Ego Avantiz','劉小慈, Feb 2026'],['tree','Honda with a top box','Honda dengan kotak','shaba wang, Feb 2026'],['blue','Honda automatic scooter','Skuter automatik Honda','Kien Boon TAN, Nov 2026'],['park','Bigger scooters, two up','Skuter besar, berdua','yu mingfeng, Dec 2026']],AS=[['Price','Harga'],['Deposit','Deposit'],['Licence needed','Lesen yang diperlukan'],['Top box','Kotak belakang'],['Phone holder','Pemegang telefon']],st={f:null,t:1,n:1,b:null,a:new Set([0,2])};
 function bikes(){$('#bk').innerHTML=BK.map((b,i)=>'<div class="bk"><img src="img/'+b[0]+'.webp" alt="'+b[1]+'" loading="lazy"><div class="l"><b>'+T(b[1],b[2])+'<small>'+T('Photo','Foto')+': '+b[3]+'</small></b><button type="button" data-b="'+i+'" aria-pressed="'+(st.b==i)+'">'+T('Ask for this','Tanya yang ini')+'</button></div></div>').join('');$$('[data-b]').forEach(e=>e.onclick=()=>{const i=+e.dataset.b;st.b=st.b===i?null:i;$$('[data-b]').forEach(x=>{const o=+x.dataset.b===st.b;x.setAttribute('aria-pressed',o);x.textContent=o?T('In your message','Dalam mesej'):T('Ask for this','Tanya yang ini')});form()});
  $('#ch').innerHTML=AS.map((a,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+st.a.has(i)+'">'+T(a[0],a[1])+'</button>').join('');$$('[data-a]').forEach(e=>e.onclick=()=>{const i=+e.dataset.a;st.a.has(i)?st.a.delete(i):st.a.add(i);e.setAttribute('aria-pressed',st.a.has(i));form()})}
 function opt(el,a,v){el.innerHTML='';a.forEach(([x,t])=>{const o=document.createElement('option');o.value=x;o.textContent=t;o.selected=x==v;el.append(o)})}

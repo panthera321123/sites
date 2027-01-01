@@ -100,6 +100,7 @@ const DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bm:['Ahd','Isn','Sel','
 const fd=d=>DN[LANG][d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[LANG][d.getUTCMonth()],iso=d=>d.toISOString().slice(0,10);
 const p12=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
 function openLine(o,c,closed){const n=my(),m=n.getUTCHours()*60+n.getUTCMinutes(),d=n.getUTCDay();
+if(['2027-01-01','2027-02-06','2027-02-07','2027-02-08'].includes(iso(n)))return T('Public holiday today. Ask if the shop is open.','Hari ini cuti umum. Tanya dulu sama ada kedai buka.');
 if(d!=closed&&m>=o&&m<c)return T('Open now, until '+p12(c),'Buka sekarang, sehingga '+p12(c));
 let t=new Date(+n),k=0;if(m>=o||d==closed){do{t=new Date(+t+864e5);k++}while(t.getUTCDay()==closed)}
 return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o),'Tutup sekarang. Buka '+(k==0?'hari ini':k==1?'esok':fd(t))+' '+p12(o))}
