@@ -24,6 +24,7 @@ h1,h2{font:400 1em/1.02 H,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
 .dyes{display:flex;justify-content:space-between;gap:2px;padding:10px 14px 4px}.dyes button{background:none;border:0;padding:0;width:48px;height:52px;display:grid;place-items:center}.dyes i{width:46px;height:46px;border-radius:50%;background:url(img/cups.webp) 0 0/700% 100%;transition:transform .2s;box-shadow:0 3px 8px #0007}.dyes button[aria-pressed=true] i{transform:translateY(-6px) scale(1.12);box-shadow:0 0 0 3px #fff,0 9px 14px #0009}
 .acts .btn{padding:12px 20px;white-space:nowrap}.acts .t{white-space:nowrap}.acts{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:6px 20px 20px}.acts .t{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;font-size:15px}
 @media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(400px,36%) 1fr;grid-template-rows:auto 1fr auto auto;min-height:min(calc(100svh - 32px),980px)}.top{grid-column:1;padding:26px 40px 0}.top b{font-size:26px}.say{grid-column:1;align-self:center;padding:20px 40px}.say h1{font-size:clamp(64px,6.6vw,118px)}.say p{font-size:19px;margin-top:22px}.table{grid-column:2;grid-row:1/5;height:auto}.stage{width:max(100cqw,127.2cqh);left:auto;right:0;bottom:0}.dyes{grid-column:1;justify-content:flex-start;gap:12px;padding:0 36px}.dyes i{width:54px;height:54px}.dyes button{width:58px;height:66px}.acts{grid-column:1;padding:16px 40px 40px;justify-content:flex-start;flex-wrap:wrap}}
+@media(min-width:900px){html[lang=ms] .hero .say h1{font-size:5vw}}
 /* opening B: the peacock */
 .heroB{display:none;position:relative;color:#fff;background:#1a1420;min-height:calc(100svh - 32px);overflow:hidden}.heroB>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}.heroB:after{content:"";position:absolute;inset:0;background:linear-gradient(#120d1af2,#120d1ab8 34%,#120d1a00 56%,#120d1a00 62%,#120d1ad9)}.heroB>img{z-index:0}.heroB:after{z-index:1}.heroB .in{z-index:2;position:relative;display:flex;flex-direction:column;min-height:inherit}.heroB .say{margin-top:6px}.heroB .acts{margin-top:auto}
 [data-v=b] .hero{display:none}[data-v=b] .heroB{display:block}
@@ -93,7 +94,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 let LANG='en';const EN={};
 function setLang(l){LANG=l;document.documentElement.lang=l=='bm'?'ms':'en';
 $$('[data-i]').forEach(e=>{const k=e.dataset.i;if(!(k in EN))EN[k]=e.innerHTML;e.innerHTML=l=='bm'&&BM[k]!==undefined?BM[k]:EN[k]});
-$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('pl',l)}catch(e){}document.dispatchEvent(new Event('lang'))}
+$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('lang:'+location.pathname,l)}catch(e){}document.dispatchEvent(new Event('lang'))}
 const T=(en,bm)=>LANG=='bm'?bm:en,Q=new URLSearchParams(location.search),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const my=()=>new Date(Date.now()+288e5);
 const DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bm:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']},MN={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
@@ -107,7 +108,7 @@ return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o)
 const wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
 function start(){if(Q.has('pic'))document.body.classList.add('pic');const v=Q.get('v')=='2'?'b':'a';document.body.dataset.v=v;
 $$('button[data-v]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v==v);b.onclick=()=>{document.body.dataset.v=b.dataset.v;$$('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));scrollTo(0,0);document.dispatchEvent(new Event('opening'))}});
-$$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('pl')}catch(e){}setLang(l=='bm'?'bm':'en');
+$$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('lang:'+location.pathname)}catch(e){}setLang(l=='bm'?'bm':'en');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});$$('iframe[data-src]').forEach(f=>io.observe(f))}
 
 /* ---- the cloth ---- */
@@ -115,7 +116,7 @@ const DYE=[['Pink','Merah jambu',216,30,96],['Red','Merah',203,44,14],['Orange',
 const box=$('.dyes');let dye=5;DYE.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i style="background-position:'+(i/6*100)+'% 0"></i>';b.onclick=()=>{dye=i;box.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j==i))};b.setAttribute('aria-pressed',i==dye);box.append(b)});
 const nameDyes=()=>box.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',LANG=='bm'?DYE[i][1]:DYE[i][0]));
 const cv=$('#cv'),W=1207,H=949,cx=cv.getContext('2d',{willReadFrequently:true});let map,edge,out,pix,painted=new Set(),jobs=[],raf=0,touched=false;
-const nz=(()=>{const n=new Float32Array(64*64);for(let i=0;i<4096;i++)n[i]=Math.random();return(x,y)=>{x/=26;y/=26;const a=x|0,b=y|0,u=x-a,v=y-b,g=(p,q)=>n[(p&63)+(q&63)*64];return (g(a,b)*(1-u)+g(a+1,b)*u)*(1-v)+(g(a,b+1)*(1-u)+g(a+1,b+1)*u)*v}})();
+const nz=(()=>{let r=20270101;const n=new Float32Array(64*64);for(let i=0;i<4096;i++)n[i]=(r=r*16807%2147483647)/2147483647;return(x,y)=>{x/=26;y/=26;const a=x|0,b=y|0,u=x-a,v=y-b,g=(p,q)=>n[(p&63)+(q&63)*64];return (g(a,b)*(1-u)+g(a+1,b)*u)*(1-v)+(g(a,b+1)*(1-u)+g(a+1,b+1)*u)*v}})();
 const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;map=new Uint8Array(W*H);for(let i=0;i<W*H;i++)map[i]=d[i*4];
  edge=new Uint8Array(W*H).fill(20);let q=[];for(let i=W;i<W*H-W;i++)if(map[i]&&(map[i-1]!=map[i]||map[i+1]!=map[i]||map[i-W]!=map[i]||map[i+W]!=map[i])){edge[i]=0;q.push(i)}for(let s=1;s<20&&q.length;s++){const nx=[];for(const i of q)for(const j of[i-1,i+1,i-W,i+W])if(map[j]==map[i]&&edge[j]>s){edge[j]=s;nx.push(j)}q=nx}
  out=cx.createImageData(W,H);pix=new Uint32Array(out.data.buffer);pix.fill(0xffffffff);intro()};im.src='img/map.png';

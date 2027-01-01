@@ -46,7 +46,7 @@ h1,h2{font:400 1em/.95 H,Impact,sans-serif;text-wrap:balance}img{display:block;m
 .msg{white-space:pre-line;background:#dff5d3;color:#143018;border-radius:4px 18px 18px;padding:16px 18px;margin:22px 0 14px;overflow-wrap:anywhere}.ask small{display:block;margin-top:12px;font-size:15px;color:#c3d6c4}@media(min-width:900px){.ask .g{display:grid;grid-template-columns:1fr 1fr;gap:60px}.msg{margin-top:0}}
 
 .said{background:var(--c);padding:80px 20px}.said>div{max-width:1100px;margin:auto}.said blockquote{font:400 clamp(38px,11vw,88px)/1 H;color:var(--o)}.said p{margin-top:12px;font-weight:600}.said .r{margin:36px 0 0 auto;max-width:520px;background:#fff;border-radius:18px 4px 18px 18px;padding:18px 20px}.said .r p{font-weight:500;font-size:15px;color:#4c6354}
-.way{position:relative;background:#234f2b;color:#fff}.way img{width:100%}.way .t{padding:30px 20px 50px}.way h2{font-size:clamp(50px,14vw,120px)}.way p{margin-top:12px;max-width:46ch}.way .b{display:grid;gap:10px;margin-top:22px;max-width:460px}.way .b .w{background:#fff;color:var(--g)}.way iframe{border:0;width:100%;height:340px;display:block}@media(min-width:900px){.way{display:grid;grid-template-columns:7fr 5fr;align-items:center}.way img{height:100%;min-height:560px;object-fit:cover}.way .t{padding:50px}.way iframe{grid-column:1/3}}
+.way{position:relative;background:#234f2b;color:#fff}.way img{width:100%}.way .t{padding:30px 20px 50px}.way h2{font-size:clamp(50px,14vw,120px)}.way p{margin-top:12px;max-width:46ch}.way .b{display:grid;gap:10px;margin-top:22px;max-width:460px}.way .b .w{background:#fff;color:var(--g)}.way iframe{border:0;width:100%;height:340px;display:block}@media(min-width:900px){.way{display:grid;grid-template-columns:7fr 5fr;align-items:center}.way img{height:100%;min-height:560px;object-fit:cover;object-position:8% 50%}.way h2{font-size:84px}.way .t{padding:50px}.way iframe{grid-column:1/3}}
 footer{background:#081b12;color:#a9c0ab;padding:36px 20px 50px;font-size:14.5px}footer p{max-width:760px;margin:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body data-s="camp">
@@ -80,7 +80,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 let LANG='en';const EN={};
 function setLang(l){LANG=l;document.documentElement.lang=l=='bm'?'ms':'en';
 $$('[data-i]').forEach(e=>{const k=e.dataset.i;if(!(k in EN))EN[k]=e.innerHTML;e.innerHTML=l=='bm'&&BM[k]!==undefined?BM[k]:EN[k]});
-$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('pl',l)}catch(e){}document.dispatchEvent(new Event('lang'))}
+$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));try{localStorage.setItem('lang:'+location.pathname,l)}catch(e){}document.dispatchEvent(new Event('lang'))}
 const T=(en,bm)=>LANG=='bm'?bm:en,Q=new URLSearchParams(location.search),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const my=()=>new Date(Date.now()+288e5);
 const DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bm:['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']},MN={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
@@ -94,7 +94,7 @@ return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o)
 const wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
 function start(){if(Q.has('pic'))document.body.classList.add('pic');const v=Q.get('v')=='2'?'b':'a';document.body.dataset.v=v;
 $$('button[data-v]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v==v);b.onclick=()=>{document.body.dataset.v=b.dataset.v;$$('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));scrollTo(0,0);document.dispatchEvent(new Event('opening'))}});
-$$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('pl')}catch(e){}setLang(l=='bm'?'bm':'en');
+$$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('lang:'+location.pathname)}catch(e){}setLang(l=='bm'?'bm':'en');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'300px'});$$('iframe[data-src]').forEach(f=>io.observe(f))}
 
 const st={n:1,p:2,tent:true,pet:false,day:null,mon:0};
