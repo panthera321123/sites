@@ -70,6 +70,8 @@ if(d!=closed&&m>=o&&m<c)return T('Open now, until '+p12(c),'Buka sekarang, sehin
 let t=new Date(+n),k=0;if(m>=o||d==closed){do{t=new Date(+t+864e5);k++}while(t.getUTCDay()==closed)}
 return T('Closed now. Opens '+(k==0?'today':k==1?'tomorrow':fd(t))+' at '+p12(o),'Tutup sekarang. Buka '+(k==0?'hari ini':k==1?'esok':fd(t))+' '+p12(o))}
 const wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+function enter(sel,cb){const h=document.documentElement;if(CALM||Q.has('pic')){h.className='still';cb&&cb(1);return}h.className='pre';const go=()=>{if(h.className!='pre')return;h.className='play';cb&&cb(0)};
+Promise.all($$(sel).map(i=>i.decode?i.decode().catch(()=>0):0)).then(()=>setTimeout(go,150));setTimeout(go,1800)}
 function start(){if(Q.has('pic'))document.body.classList.add('pic');const v=Q.get('v')=='2'?'b':'a';document.body.dataset.v=v;
 $$('button[data-v]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v==v);b.onclick=()=>{document.body.dataset.v=b.dataset.v;$$('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));scrollTo(0,0);document.dispatchEvent(new Event('opening'))}});
 $$('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));let l=Q.get('lang');try{l=l||localStorage.getItem('lang:'+location.pathname)}catch(e){}setLang(l=='bm'?'bm':'en');
