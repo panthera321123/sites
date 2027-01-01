@@ -134,7 +134,7 @@ $('#wash').onclick=()=>{touched=true;jobs=[];painted.clear();pix&&pix.fill(0xfff
 /* ---- the stool ---- */
 const st={len:1,day:null,time:null,a:2,c:0};
 function chips(el,items,key){el.innerHTML='';items.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',st[key]===v);b.onclick=()=>{st[key]=v;if(key=='len'&&st.time>1080-v*60)st.time=null;form()};el.append(b)})}
-function days(){const r=[];let d=my();const m=d.getUTCHours()*60+d.getUTCMinutes();if(m>1080-60*st.len)d=new Date(+d+864e5);while(r.length<12){if(d.getUTCDay())r.push(d);d=new Date(+d+864e5)}return r}
+function days(){const r=[];let d=my();const m=d.getUTCHours()*60+d.getUTCMinutes();if(m>1080-60*st.len||iso(d)=='2027-01-01')d=new Date(+d+864e5);while(r.length<12){if(d.getUTCDay())r.push(d);d=new Date(+d+864e5)}return r}
 function form(){chips($('#len'),[[1,T('1 hour','1 jam')],[2,T('2 hours','2 jam')]],'len');const D=days();if(!D.some(d=>iso(d)==st.day))st.day=iso(D[0]);chips($('#day'),D.map(d=>[iso(d),fd(d)]),'day');
  const n=my(),now=iso(n)==st.day?n.getUTCHours()*60+n.getUTCMinutes():0,t=[];for(let m=720;m<=1080-st.len*60;m+=60)if(m>now)t.push([m,p12(m)]);if(!t.some(x=>x[0]==st.time))st.time=t[0]&&t[0][0];chips($('#time'),t,'time');$('#oa').textContent=st.a;$('#oc').textContent=st.c;draft()}
 function draft(){if(!st.day)return;const d=new Date(st.day+'T00:00:00Z'),nm=$('#nm').value.trim();const who=LANG=='bm'?st.a+' dewasa'+(st.c?', '+st.c+' kanak-kanak':''):st.a+(st.a==1?' adult':' adults')+(st.c?', '+st.c+(st.c==1?' child':' children'):'');
