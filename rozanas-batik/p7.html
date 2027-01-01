@@ -4,6 +4,6 @@ const sl=t=>new Promise(r=>setTimeout(r,t));
 async function one(k,v,w,hh){const f=document.createElement('object');f.type='text/html';f.width=w;f.height=hh;const er=[];f.data='../'+k+'/?lang=en&v='+v+'&n='+Date.now();h.append(f);await new Promise(r=>f.onload=r);const W=f.contentDocument.defaultView,d=f.contentDocument;W.onerror=m=>er.push(m);const sel=(v==2?SB:S)[k];let res=[];
 for(const wait of [30,600,2600]){await sl(wait);const a=[...d.querySelectorAll(sel)];res.push(a.map(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const t=d.elementFromPoint(x,y);return y>hh?'below':t&&e.contains(t)?'ok':'BLOCKED:'+(t&&t.className)}).join(' '))}
 const a=[...d.querySelectorAll(sel)];const miss=a.filter(e=>{const g=e.getAttribute('href')||'';return g[0]=='#'?!d.querySelector(g):!/^(https:\/\/(wa\.me|www\.google)|tel:)/.test(g)}).length;
-o.textContent+=k+' v'+v+' '+w+' | '+res.join(' / ')+' | bad links '+miss+' | '+a.map(e=>decodeURIComponent((e.getAttribute('href')||'NONE').slice(0,46))).join(' , ')+' | overflow '+(d.documentElement.scrollWidth-w)+' err '+er.length+'\n';f.remove()}
-(async()=>{for(const k in S)for(const v of [1,2])await one(k,v,375,700);for(const k in S)await one(k,1,320,568);for(const k in S)await one(k,1,1440,860);document.title='DONE'})()
+o.textContent+=k+' v'+v+' '+w+' | '+res.join(' / ')+' | bad links '+miss+' | '+a.map(e=>decodeURIComponent(e.getAttribute('href')||'NONE').slice(0,40)).join(' , ')+' | overflow '+(d.documentElement.scrollWidth-w)+' err '+er.length+'\n';f.remove()}
+(async()=>{for(const v of [1,2])await one('406-dusun-durian',v,375,700);for(const k in S)await one(k,1,320,568);for(const k in S)await one(k,1,1440,860);document.title='DONE'})()
 </script>
